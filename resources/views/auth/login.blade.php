@@ -119,14 +119,13 @@
                     </div>
 
                     {{-- Botón Passkey / Huella --}}
-                    <div class="d-grid">
+                    <div class="d-grid gap-2">
                         <button id="passkey-login-btn"
                                 type="button"
                                 class="btn fw-bold py-2 py-md-3 rounded-3 d-flex align-items-center justify-content-center gap-2"
                                 style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color:#fff; font-family:'Syne',sans-serif; transition: all 0.3s;"
                                 onmouseover="this.style.background='rgba(255,255,255,0.12)'"
                                 onmouseout="this.style.background='rgba(255,255,255,0.06)'">
-                            {{-- Icono dinámico: huella en móvil, llave en desktop --}}
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.85;">
                                 <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
                                 <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
@@ -136,17 +135,58 @@
                                 <path d="M2 22v-3c0-1.66 1.56-3 3.5-3h4"/>
                                 <circle cx="12" cy="12" r="1"/>
                             </svg>
-                            Ingresar con Huella / Passkey
+                            Ingresar con Windows Hello / Passkey
                         </button>
 
-                        {{-- Loading spinner --}}
+                        {{-- Botón Magic Link 2FA por Correo/Móvil --}}
+                        <button id="magic-login-btn"
+                                type="button"
+                                onclick="requestMagicLink()"
+                                class="btn fw-semibold py-2 rounded-3 d-flex align-items-center justify-content-center gap-2"
+                                style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); color:#34d399; font-size:0.85rem; transition: all 0.3s;"
+                                onmouseover="this.style.background='rgba(16, 185, 129, 0.2)'"
+                                onmouseout="this.style.background='rgba(16, 185, 129, 0.1)'">
+                            <i class="fas fa-mobile-alt"></i>
+                            Aprobar con mi celular (Gmail / Huella)
+                        </button>
+
+                        {{-- Loading spinner passkey --}}
                         <div id="passkey-login-loading" class="d-none justify-content-center align-items-center gap-2 mt-2 text-white opacity-60" style="font-size:0.8rem;">
                             <div class="spinner-border spinner-border-sm" role="status"></div>
-                            Verificando huella...
+                            Verificando...
                         </div>
 
-                        {{-- Error message --}}
-                        <p id="passkey-login-error" class="text-center mt-2 mb-0" style="color:#ff7a7a;font-size:0.78rem;min-height:1rem;"></p>
+                        {{-- Error message passkey --}}
+                        <p id="passkey-login-error" class="text-center mt-1 mb-0" style="color:#ff7a7a;font-size:0.78rem;min-height:1rem;"></p>
+                    </div>
+
+                    {{-- Estado de espera Magic Link (Oculto inicialmente) --}}
+                    <div id="magic-waiting-view" style="display:none;" class="text-center py-2">
+                        <div class="my-3">
+                            <div class="spinner-grow text-success" role="status" style="width: 2.8rem; height: 2.8rem;">
+                                <span class="visually-hidden">Esperando...</span>
+                            </div>
+                        </div>
+
+                        <h3 class="h6 fw-bold text-white mb-2" style="font-family:'Syne',sans-serif;">¡Revisa tu celular!</h3>
+                        <p class="extra-small text-white opacity-75 mb-1">
+                            Enviamos un enlace de aprobación a:
+                        </p>
+                        <p id="magic-target-email" class="fw-bold text-success extra-small mb-3" style="word-break: break-all;"></p>
+
+                        <div class="p-3 rounded-3 mb-3" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); font-size:0.78rem; color:#cbd5e1; line-height: 1.5;">
+                            <i class="fas fa-envelope-open-text text-warning me-1"></i>
+                            Abre el correo en tu celular y pulsa <strong>"Aprobar Acceso"</strong>. Esta pantalla entrará automáticamente.
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-center gap-2 text-white opacity-60 extra-small mb-3">
+                            <div class="spinner-border spinner-border-sm" role="status" style="width: 14px; height: 14px;"></div>
+                            <span id="magic-timer">Expira en: 05:00</span>
+                        </div>
+
+                        <button type="button" class="btn btn-sm btn-outline-secondary text-white opacity-75 border-light border-opacity-25 extra-small" onclick="cancelMagicLogin()">
+                            <i class="fas fa-arrow-left me-1"></i> Cancelar / Usar contraseña
+                        </button>
                     </div>
                 </div>
             </div>
@@ -156,4 +196,146 @@
             </div>
         </div>
     </div>
+
+    <script>
+        let magicPollInterval = null;
+        let magicTimerInterval = null;
+        let magicSecondsLeft = 300;
+
+        async function requestMagicLink() {
+            const emailInput = document.getElementById('email');
+            const email = emailInput?.value?.trim();
+            const btn = document.getElementById('magic-login-btn');
+            const errP = document.getElementById('passkey-login-error');
+
+            if (errP) errP.textContent = '';
+
+            if (!email) {
+                if (errP) errP.textContent = 'Ingresa tu correo arriba primero para enviarte el enlace.';
+                emailInput?.focus();
+                return;
+            }
+
+            const originalBtnHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Enviando a tu móvil...';
+
+            const csrf = document.querySelector('input[name="_token"]')?.value;
+
+            try {
+                const res = await fetch('{{ route('magic.send') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrf,
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+
+                const data = await res.json();
+
+                if (!res.ok || !data.success) {
+                    if (errP) errP.textContent = data.message || 'Error al enviar el enlace. Verifica tu correo.';
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnHtml;
+                    return;
+                }
+
+                // Éxito: ocultar formulario y mostrar estado de espera
+                document.querySelector('form[action="{{ route('login.post') }}"]').style.display = 'none';
+                document.querySelectorAll('.login-container .card-body > div')[0].style.display = 'none'; // divisor
+                document.querySelectorAll('.login-container .card-body > div')[1].style.display = 'none'; // botones huella
+                
+                const waitingView = document.getElementById('magic-waiting-view');
+                waitingView.style.display = 'block';
+                document.getElementById('magic-target-email').textContent = data.email;
+
+                // Iniciar contador
+                magicSecondsLeft = 300;
+                updateMagicTimerDisplay();
+                magicTimerInterval = setInterval(() => {
+                    magicSecondsLeft--;
+                    updateMagicTimerDisplay();
+                    if (magicSecondsLeft <= 0) {
+                        clearInterval(magicTimerInterval);
+                        clearInterval(magicPollInterval);
+                        document.getElementById('magic-timer').textContent = 'Enlace caducado';
+                    }
+                }, 1000);
+
+                // Iniciar polling
+                startMagicPolling(data.token);
+
+            } catch (e) {
+                if (errP) errP.textContent = 'Error de conexión. Intenta de nuevo.';
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHtml;
+            }
+        }
+
+        function updateMagicTimerDisplay() {
+            const m = Math.floor(magicSecondsLeft / 60).toString().padStart(2, '0');
+            const s = (magicSecondsLeft % 60).toString().padStart(2, '0');
+            const el = document.getElementById('magic-timer');
+            if (el) el.textContent = `Expira en: ${m}:${s}`;
+        }
+
+        function startMagicPolling(token) {
+            if (magicPollInterval) clearInterval(magicPollInterval);
+
+            magicPollInterval = setInterval(async () => {
+                try {
+                    const res = await fetch(`/magic-login/check/${token}`, {
+                        headers: {
+                            'Accept': 'application/json',
+                        }
+                    });
+                    const data = await res.json();
+
+                    if (data.status === 'approved') {
+                        clearInterval(magicPollInterval);
+                        clearInterval(magicTimerInterval);
+                        const waitingView = document.getElementById('magic-waiting-view');
+                        waitingView.innerHTML = `
+                            <div class="my-3">
+                                <i class="fas fa-check-circle text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h3 class="h6 fw-bold text-white mb-2" style="font-family:'Syne',sans-serif;">¡Acceso Aprobado en tu Celular!</h3>
+                            <p class="extra-small text-white opacity-75">Redirigiendo a tu panel...</p>
+                        `;
+                        setTimeout(() => {
+                            window.location.href = data.redirect || '/';
+                        }, 800);
+                    } else if (data.status === 'rejected') {
+                        clearInterval(magicPollInterval);
+                        clearInterval(magicTimerInterval);
+                        alert('El acceso fue rechazado desde el celular.');
+                        cancelMagicLogin();
+                    } else if (data.status === 'expired') {
+                        clearInterval(magicPollInterval);
+                        clearInterval(magicTimerInterval);
+                        alert('El enlace ha expirado.');
+                        cancelMagicLogin();
+                    }
+                } catch (e) {
+                    // Silencioso en caso de micro-corte de red
+                }
+            }, 2000);
+        }
+
+        function cancelMagicLogin() {
+            if (magicPollInterval) clearInterval(magicPollInterval);
+            if (magicTimerInterval) clearInterval(magicTimerInterval);
+
+            document.querySelector('form[action="{{ route('login.post') }}"]').style.display = 'block';
+            document.querySelectorAll('.login-container .card-body > div')[0].style.display = 'flex';
+            document.querySelectorAll('.login-container .card-body > div')[1].style.display = 'grid';
+            document.getElementById('magic-waiting-view').style.display = 'none';
+
+            const btn = document.getElementById('magic-login-btn');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-mobile-alt"></i> Aprobar con mi celular (Gmail / Huella)';
+        }
+    </script>
 @endsection

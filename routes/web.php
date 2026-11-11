@@ -27,10 +27,18 @@ Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('goo
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback']);
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\MagicLoginController;
 Route::get('/login', [LoginController::class, 'show'])->name('login');
 Route::middleware(['throttle:5,1'])->group(function () {
     Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 });
+
+// ── Magic Link / Aprobación 2FA por Correo Móvil ─────────────────────────
+Route::post('/magic-login/send', [MagicLoginController::class, 'send'])->name('magic.send');
+Route::get('/magic-login/check/{token}', [MagicLoginController::class, 'check'])->name('magic.check');
+Route::get('/magic-auth/{token}', [MagicLoginController::class, 'showVerify'])->name('magic.verify');
+Route::post('/magic-auth/{token}/approve', [MagicLoginController::class, 'approve'])->name('magic.approve');
+Route::post('/magic-auth/{token}/reject', [MagicLoginController::class, 'reject'])->name('magic.reject');
 
 
 
