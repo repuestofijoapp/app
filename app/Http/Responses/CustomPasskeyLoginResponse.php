@@ -42,8 +42,17 @@ class CustomPasskeyLoginResponse implements PasskeyLoginResponseContract
 
         // Redirección según rol
         if ($user && ($user->role === UserRole::Admin || $user->role === UserRole::Manager)) {
-            $secret = env('ADMIN_URL_SECRET', 'Repuesto-Sape-2026');
-            $targetUrl = route('admin.dashboard', ['secret' => $secret]);
+            $secret = config('app.admin_url_secret') ?: env('ADMIN_URL_SECRET', 'Repuesto-Sape-2026');
+            // Protección: si secret está vacío, usar fallback
+            if (empty($secret)) {
+                $secret = 'Repuesto-Sape-2026';
+            }
+            try {
+                $targetUrl = route('admin.dashboard', ['secret' => $secret]);
+            } catch (\Exception $e) {
+                // Si la ruta falla por cualquier razón, ir al home
+                $targetUrl = url('/');
+            }
         } else {
             $targetUrl = route('home');
         }

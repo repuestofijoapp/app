@@ -10,6 +10,9 @@ class RucService
     protected $baseUrl;
     protected $token;
 
+    public ?int $lastStatusCode = null;
+    public ?string $lastResponseBody = null;
+
     public function __construct()
     {
         $this->baseUrl = config('services.jsonpe.base_url', 'https://api.json.pe');
@@ -33,6 +36,9 @@ class RucService
             ])->post("{$this->baseUrl}/api/ruc", [
                 'ruc' => $ruc
             ]);
+
+            $this->lastStatusCode   = $response->status();
+            $this->lastResponseBody = $response->body();
 
             if ($response->successful()) {
                 $data = $response->json();
@@ -76,6 +82,9 @@ class RucService
             ])->post("{$this->baseUrl}/api/dni", [
                 'dni' => $dni
             ]);
+
+            $this->lastStatusCode   = $response->status();
+            $this->lastResponseBody = $response->body();
 
             if ($response->successful()) {
                 $data = $response->json();
@@ -124,6 +133,9 @@ class RucService
             ])->post("{$this->baseUrl}/api/ce", [
                 'ce' => $ce
             ]);
+
+            $this->lastStatusCode   = $response->status();
+            $this->lastResponseBody = $response->body();
 
             if ($response->successful()) {
                 $data = $response->json();

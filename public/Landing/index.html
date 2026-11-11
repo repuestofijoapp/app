@@ -1,16 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-PE">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RepuestoFijo | Repuestos de Autos con Entrega el Mismo Día en Lima</title>
+  <title>Repuestos para talleres en Lima | Entrega el mismo día</title>
   <meta name="description"
-    content="Marketplace de repuestos automotrices en Lima, Perú. Cotizamos y buscamos en todos los almacenes mayoristas al mismo tiempo. Entrega rápida en tu taller el mismo día.">
-  <meta name="keywords"
-    content="repuestos autos lima, repuestos automotrices lima peru, repuestos toyota lima, repuestos hyundai lima, repuestos nissan, filtros de aceite, amortiguadores, repuestos delivery taller">
+    content="Pide repuestos de varios almacenes en un solo pedido y recíbelos en tu taller de Lima el mismo día. Cotiza, paga y sigue tu entrega.">
   <meta name="robots" content="index, follow">
-  <meta name="author" content="RepuestoFijo S.A.C.">
+  <meta name="author" content="RepuestoFijo">
   <link rel="canonical" href="https://repuestofijo.com/" />
 
   <!-- GEO Tags (Geolocalización Local SEO Lima, Perú) -->
@@ -23,20 +21,20 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PE">
   <meta property="og:site_name" content="RepuestoFijo">
-  <meta property="og:title" content="RepuestoFijo | Repuestos al Toque con Entrega en tu Taller">
+  <meta property="og:title" content="Repuestos para talleres en Lima | Entrega el mismo día">
   <meta property="og:description"
-    content="Buscamos en todos los almacenes mayoristas de Lima al mismo tiempo. Consolidamos tu pedido y te lo entregamos el mismo día en tu taller.">
+    content="Pide repuestos de varios almacenes en un solo pedido y recíbelos en tu taller de Lima el mismo día. Cotiza, paga y sigue tu entrega.">
   <meta property="og:url" content="https://repuestofijo.com/">
   <meta property="og:image" content="https://repuestofijo.com/logo_color.png">
-  <meta property="og:image:width" content="600">
-  <meta property="og:image:height" content="315">
-  <meta property="og:image:alt" content="RepuestoFijo - Repuestos automotrices en Lima">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Repuestos en tu taller, el mismo día - RepuestoFijo">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RepuestoFijo | Repuestos al Toque en Lima">
+  <meta name="twitter:title" content="Repuestos para talleres en Lima | Entrega el mismo día">
   <meta name="twitter:description"
-    content="La solución integral para repuestos de autos en Lima. Entrega el mismo día en tu taller.">
+    content="Pide repuestos de varios almacenes en un solo pedido y recíbelos en tu taller de Lima el mismo día.">
   <meta name="twitter:image" content="https://repuestofijo.com/logo_color.png">
 
   <!-- Schema.org Datos Estructurados JSON-LD (Google & Motores de IA) -->
@@ -64,25 +62,29 @@
   },
   "areaServed": [
     "Lima Metropolitana",
-    "La Victoria",
-    "Ate",
-    "San Juan de Lurigancho",
-    "Surquillo",
-    "Los Olivos",
-    "Miraflores",
-    "San Martín de Porres",
-    "Breña",
-    "Callao"
+    "Rímac", "Breña", "La Victoria", "Jesús María", "Lince", "El Agustino", "San Luis", "Pueblo Libre", "San Martín de Porres", "San Miguel",
+    "Barranco", "Miraflores", "San Isidro", "San Borja", "Santiago de Surco", "Surquillo", "Magdalena del Mar", "Ate", "Santa Anita", "San Juan de Lurigancho", "Independencia", "Los Olivos", "Comas", "Chorrillos", "San Juan de Miraflores", "Villa María del Triunfo", "Villa El Salvador", "La Molina", "Lurín", "Pachacámac", "Chaclacayo",
+    "Ancón", "Santa Rosa", "Puente Piedra", "Carabayllo", "Lurigancho-Chosica", "Cieneguilla", "Punta Hermosa", "Punta Negra", "San Bartolo", "Santa María del Mar", "Pucusana"
   ],
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-    "opens": "08:00",
-    "closes": "18:30"
-  },
-  "priceRange": "S/.",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday"],
+      "opens": "09:00",
+      "closes": "14:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/repuestofijo"
+  ],
   "currenciesAccepted": "PEN",
-  "paymentAccepted": "Cash, Credit Card, Culqi, Yape, Plin"
+  "paymentAccepted": "Credit Card, Debit Card, Culqi"
 }
 </script>
 
@@ -288,45 +290,6 @@
 
     .footer-links a:hover {
       color: var(--white);
-    }
-
-    .footer-meta {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.4);
-      font-family: 'DM Mono', monospace;
-      margin-bottom: 8px;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px 28px;
-      margin-bottom: 24px;
-      list-style: none;
-      padding: 0;
-    }
-
-    .footer-links a {
-      font-family: 'DM Mono', monospace;
-      font-size: 11px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: rgba(245, 240, 232, 0.55);
-      text-decoration: none;
-      transition: color .2s;
-      cursor: none;
-    }
-
-    .footer-links a:hover {
-      color: var(--white);
-    }
-
-    .footer-meta {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.4);
-      font-family: 'DM Mono', monospace;
-      margin-bottom: 8px;
     }
 
     .hero-logo-main {
@@ -1096,6 +1059,349 @@
       height: 100%;
     }
 
+    /* ============================================
+       FAQ MODAL
+       ============================================ */
+    .footer-faq-btn {
+      background: none;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.5);
+      cursor: none;
+      padding: 0;
+      transition: color .2s;
+    }
+    .footer-faq-btn:hover { color: var(--white); }
+
+    .faq-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+    .faq-modal.is-open {
+      display: flex !important;
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .faq-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(6px);
+    }
+
+    .faq-panel {
+      position: relative;
+      z-index: 1;
+      background: var(--gray);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      width: min(680px, 94vw);
+      max-height: 85vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      animation: faqSlideIn .35s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+
+    @keyframes faqSlideIn {
+      from { transform: translateY(24px); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+
+    .faq-header {
+      position: sticky;
+      top: 0;
+      background: var(--gray);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 24px 32px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .faq-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 5vw, 44px);
+      letter-spacing: 1px;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .faq-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(245,240,232,0.6);
+      cursor: none;
+      transition: background .2s, color .2s;
+    }
+    .faq-close:hover { background: rgba(192,57,43,0.2); color: var(--white); }
+
+    .faq-list {
+      padding: 8px 0 16px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--white);
+      text-align: left;
+      cursor: none;
+      transition: color .2s;
+    }
+    .faq-q:hover { color: rgba(245,240,232,0.8); }
+    .faq-q[aria-expanded="true"] { color: #E4574A; }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      transition: transform .3s ease;
+      color: rgba(245,240,232,0.4);
+    }
+    .faq-q[aria-expanded="true"] .faq-chevron {
+      transform: rotate(180deg);
+      color: #E4574A;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+    }
+    .faq-a.is-open { max-height: 400px; }
+    .faq-a > p {
+      padding: 0 32px 20px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(245,240,232,0.6);
+    }
+    .faq-a > p strong { color: rgba(245,240,232,0.9); font-weight: 500; }
+
+    .faq-footer-cta {
+      padding: 20px 32px 28px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: center;
+    }
+
+    @media (max-width: 600px) {
+      .faq-header { padding: 20px 20px 16px; }
+      .faq-q { padding: 16px 20px; font-size: 14px; }
+      .faq-a > p { padding: 0 20px 16px; }
+      .faq-footer-cta { padding: 16px 20px 20px; }
+    }
+
+    /* ============================================
+       COVERAGE SECTION — Zonas de entrega
+       ============================================ */
+    .coverage-section {
+      padding: 100px 48px;
+      background: var(--black);
+      position: relative;
+      z-index: 10;
+    }
+
+    .coverage-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .coverage-subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: rgba(245,240,232,0.55);
+      margin-top: -40px;
+      margin-bottom: 56px;
+      letter-spacing: .03em;
+    }
+
+    .coverage-subtitle strong {
+      color: rgba(245,240,232,0.85);
+    }
+
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .coverage-card {
+      background: var(--gray);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s;
+    }
+
+    .coverage-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+
+    .coverage-card:hover::before { transform: scaleX(1); }
+
+    .coverage-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .coverage-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+
+    .coverage-badge--close { background: rgba(192,57,43,0.18); color: #E4574A; border: 1px solid rgba(192,57,43,0.3); }
+    .coverage-badge--mid   { background: rgba(232,213,176,0.12); color: var(--accent); border: 1px solid rgba(232,213,176,0.25); }
+    .coverage-badge--far   { background: rgba(255,255,255,0.06); color: rgba(245,240,232,0.6); border: 1px solid rgba(255,255,255,0.12); }
+
+    .coverage-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: rgba(245,240,232,0.3);
+      letter-spacing: .1em;
+    }
+
+    .coverage-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      flex: 1;
+    }
+
+    .coverage-list li {
+      font-size: 12px;
+      color: rgba(245,240,232,0.6);
+      letter-spacing: .02em;
+      position: relative;
+      padding-left: 10px;
+    }
+
+    .coverage-list li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: var(--red);
+    }
+
+    .coverage-cutoff {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cutoff-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cutoff-day {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: rgba(245,240,232,0.4);
+      letter-spacing: .1em;
+      min-width: 60px;
+    }
+
+    .cutoff-time {
+      font-size: 13px;
+      color: rgba(245,240,232,0.75);
+    }
+
+    .cutoff-time strong { color: var(--white); }
+
+    .cutoff-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 100px;
+      background: rgba(192,57,43,0.15);
+      color: #E4574A;
+      border: 1px solid rgba(192,57,43,0.25);
+    }
+
+    .cutoff-badge--next {
+      background: rgba(255,255,255,0.05);
+      color: rgba(245,240,232,0.45);
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    .cutoff-note {
+      font-size: 11px;
+      color: rgba(245,240,232,0.35);
+      font-style: italic;
+      letter-spacing: .02em;
+    }
+
+    @media (max-width: 900px) {
+      .coverage-grid {
+        grid-template-columns: 1fr;
+      }
+      .coverage-section {
+        padding: 70px 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .coverage-section {
+        padding: 60px 20px;
+      }
+      .coverage-subtitle {
+        margin-bottom: 36px;
+      }
+    }
+
+    /* ============================================ */
+
     @media (max-width: 768px) {
 
       .problems-grid,
@@ -1370,21 +1676,19 @@
   <div class="cursor-ring" id="cursor-ring"></div>
 
   <nav>
-    <a href="https://repuestofijo.com" class="nav-logo-link">
-      <img src="logo.webp" alt="RepuestoFijo" width="338" height="63" class="nav-logo-img">
-      <a href="https://repuestofijo.com" style="display:flex;align-items:center;text-decoration:none;cursor:none;">
-        <img src="logo.webp" alt="RepuestoFijo" width="338" height="63" class="nav-logo-img"
-          style="height:34px;width:auto;object-fit:contain;display:block;">
+    <a href="https://repuestofijo.com" style="display:flex;align-items:center;text-decoration:none;cursor:none;">
+      <img src="logo.webp" alt="RepuestoFijo" width="338" height="63" class="nav-logo-img"
+        style="height:34px;width:auto;object-fit:contain;display:block;">
+    </a>
+    <div class="nav-actions">
+      <a href="https://app.repuestofijo.com" class="nav-btn-app">
+        <span>Buscar Repuestos</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
       </a>
-      <div class="nav-actions">
-        <a href="https://app.repuestofijo.com" class="nav-btn-app">
-          <span>Buscar Repuestos</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </a>
-      </div>
+    </div>
   </nav>
   <main>
     <div class="hero-split">
@@ -1425,6 +1729,11 @@
       </div>
     </div>
 
+    <!-- H1 semántico invisible visualmente pero indexable por buscadores -->
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+      Repuestos para tu taller en Lima, el mismo día
+    </h1>
+
     <div class="hero-bottom-bar">
       <div class="hero-tagline" id="hero-tag">Pide. Llega. <span id="hero-h1">Repara.</span></div>
     </div>
@@ -1452,10 +1761,7 @@
           <!-- FILTRO — izquierda arriba -->
           <div class="piece isolated" id="piece1" style="left:2%;top:15%">
             <div class="piece-icon">
-              <img src="Filtro_1.webp" alt="Filtro" class="piece-svg" width="180" height="180"
-                style="object-fit: contain;">
-              <img src="Filtro_1.webp" alt="Filtro" class="piece-svg" width="180" height="180"
-                style="object-fit: contain;" loading="lazy" decoding="async">
+              <img src="Filtro_1.webp" alt="Filtro de aceite automotriz" class="piece-svg" width="180" height="180" style="object-fit:contain;">
             </div>
             <div class="piece-prov">PROVEEDOR 01</div>
           </div>
@@ -1463,10 +1769,7 @@
           <!-- AMORTIGUADOR — derecha arriba -->
           <div class="piece isolated" id="piece2" style="right:2%;top:15%">
             <div class="piece-icon">
-              <img src="Amortiguador.webp" alt="Amortiguador" class="piece-svg" width="180" height="180"
-                style="object-fit: contain;">
-              <img src="Amortiguador.webp" alt="Amortiguador" class="piece-svg" width="180" height="180"
-                style="object-fit: contain;" loading="lazy" decoding="async">
+              <img src="Amortiguador.webp" alt="Amortiguador de suspensión" class="piece-svg" width="180" height="180" style="object-fit:contain;" loading="lazy" decoding="async">
             </div>
             <div class="piece-prov">PROVEEDOR 02</div>
           </div>
@@ -1474,23 +1777,17 @@
           <!-- ALTERNADOR — izquierda abajo -->
           <div class="piece isolated" id="piece3" style="left:2%;top:70%">
             <div class="piece-icon">
-              <img src="Alternador_Pro.webp" alt="Alternador" class="piece-svg" width="180" height="180"
-                style="object-fit: contain;">
-              <img src="Alternador_Pro.webp" alt="Alternador" class="piece-svg" width="180" height="180"
-                style="object-fit: contain;" loading="lazy" decoding="async">
+              <img src="Alternador_Pro.webp" alt="Alternador de motor" class="piece-svg" width="180" height="180" style="object-fit:contain;" loading="lazy" decoding="async">
             </div>
-            <div class="piece-prov">PROVEEDOR 02</div>
+            <div class="piece-prov">PROVEEDOR 03</div>
           </div>
 
           <!-- BUJÍA — derecha abajo -->
           <div class="piece isolated" id="piece4" style="right:2%;top:70%">
             <div class="piece-icon">
-              <img src="Bujia_1.webp" alt="Bujía" class="piece-svg" width="180" height="180"
-                style="object-fit: contain;">
-              <img src="Bujia_1.webp" alt="Bujía" class="piece-svg" width="180" height="180"
-                style="object-fit: contain;" loading="lazy" decoding="async">
+              <img src="Bujia_1.webp" alt="Bujía de encendido" class="piece-svg" width="180" height="180" style="object-fit:contain;" loading="lazy" decoding="async">
             </div>
-            <div class="piece-prov">PROVEEDOR 03</div>
+            <div class="piece-prov">PROVEEDOR 04</div>
           </div>
 
           <!-- CAJA CENTRAL LOTTIE -->
@@ -1514,8 +1811,6 @@
       </div>
     </section>
 
-    </section>
-
     <!-- CÓMO FUNCIONA -->
     <section class="how-section" id="como-funciona">
       <p class="section-tag">El proceso</p>
@@ -1531,8 +1826,7 @@
             <path d="M30 32 L33 35 L38 29" stroke="rgba(192,57,43,1)" stroke-width="1.5" stroke-linecap="round" />
           </svg>
           <h3>Busca el repuesto</h3>
-          <p>Escribe el código o el nombre en la app. Ve el precio antes de pagar. Sin llamadas, sin esperas, sin
-            sorpresas.</p>
+          <p>Busca por marca, modelo y motor o escribe el código de la pieza. Ve el precio antes de pagar. Sin llamadas ni esperas.</p>
         </div>
         <div class="step" id="step2">
           <div class="step-num">02</div>
@@ -1583,28 +1877,119 @@
             <div class="perk-dot"></div>
             <div>
               <h4>Mejor Precio</h4>
-              <p>Elijes la marca de tu preferencia.</p>
+              <p>Eliges la marca de tu preferencia.</p>
             </div>
           </div>
         </div>
         <div class="why-cta" id="why-cta">
-          <span class="big-number">100%</span>
-          <p class="big-desc">De las piezas que necesitas, listas para entrega hoy mismo.</p>
-          <p class="big-desc">De las piezas que necesitas, listas para entrega hoy mismo en tu taller.</p>
+          <span class="big-number">17:00</span>
+          <p class="big-desc">Hora límite en distritos cercanos. <a href="#cobertura" style="color:var(--accent);text-decoration:underline;cursor:none;">Mira la de tu zona abajo</a></p>
           <a href="https://app.repuestofijo.com" class="btn-cta">Buscar repuestos ahora &rarr;</a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- =============================================
+       SECCIÓN: COBERTURA Y HORARIOS DE ENTREGA
+       ============================================= -->
+  <section class="coverage-section" id="cobertura" aria-label="Cobertura de entrega en Lima">
+    <div class="coverage-inner">
+      <p class="section-tag">Zonas de entrega</p>
+      <h2 class="section-title" style="text-align:center;">Zonas de<br>entrega.</h2>
+      <p class="coverage-subtitle">Horario de atención: <strong>Lunes a Viernes 9:00 – 18:00</strong> · <strong>Sábados 9:00 – 14:00</strong></p>
+
+      <div class="coverage-grid">
+
+        <!-- CERCANOS -->
+        <div class="coverage-card">
+          <div class="coverage-card-header">
+            <span class="coverage-badge coverage-badge--close">Cercanos</span>
+            <span class="coverage-count">10 distritos</span>
+          </div>
+          <ul class="coverage-list">
+            <li>Rímac</li><li>Breña</li><li>La Victoria</li><li>Jesús María</li><li>Lince</li>
+            <li>El Agustino</li><li>San Luis</li><li>Pueblo Libre</li><li>San Martín de Porres</li><li>San Miguel</li>
+          </ul>
+          <div class="coverage-cutoff">
+            <div class="cutoff-row">
+              <span class="cutoff-day">Lun – Vie</span>
+              <span class="cutoff-time">hasta las <strong>17:00</strong></span>
+              <span class="cutoff-badge">mismo día</span>
+            </div>
+            <div class="cutoff-row">
+              <span class="cutoff-day">Sábados</span>
+              <span class="cutoff-time">hasta las <strong>13:00</strong></span>
+              <span class="cutoff-badge">mismo día</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERMEDIOS -->
+        <div class="coverage-card">
+          <div class="coverage-card-header">
+            <span class="coverage-badge coverage-badge--mid">Intermedios</span>
+            <span class="coverage-count">21 distritos</span>
+          </div>
+          <ul class="coverage-list">
+            <li>Barranco</li><li>Miraflores</li><li>San Isidro</li><li>San Borja</li><li>Santiago de Surco</li>
+            <li>Surquillo</li><li>Magdalena del Mar</li><li>Ate</li><li>Santa Anita</li><li>San Juan de Lurigancho</li>
+            <li>Independencia</li><li>Los Olivos</li><li>Comas</li><li>Chorrillos</li><li>San Juan de Miraflores</li>
+            <li>Villa María del Triunfo</li><li>Villa El Salvador</li><li>La Molina</li><li>Lurín</li><li>Pachacámac</li>
+            <li>Chaclacayo</li>
+          </ul>
+          <div class="coverage-cutoff">
+            <div class="cutoff-row">
+              <span class="cutoff-day">Lun – Vie</span>
+              <span class="cutoff-time">hasta las <strong>16:00</strong></span>
+              <span class="cutoff-badge">mismo día</span>
+            </div>
+            <div class="cutoff-row">
+              <span class="cutoff-day">Sábados</span>
+              <span class="cutoff-time">hasta las <strong>12:00</strong></span>
+              <span class="cutoff-badge">mismo día</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALEJADOS -->
+        <div class="coverage-card">
+          <div class="coverage-card-header">
+            <span class="coverage-badge coverage-badge--far">Alejados</span>
+            <span class="coverage-count">11 distritos</span>
+          </div>
+          <ul class="coverage-list">
+            <li>Ancón</li><li>Santa Rosa</li><li>Puente Piedra</li><li>Carabayllo</li><li>Lurigancho-Chosica</li>
+            <li>Cieneguilla</li><li>Punta Hermosa</li><li>Punta Negra</li><li>San Bartolo</li><li>Santa María del Mar</li>
+            <li>Pucusana</li>
+          </ul>
+          <div class="coverage-cutoff">
+            <div class="cutoff-row">
+              <span class="cutoff-day">Lun – Vie</span>
+              <span class="cutoff-time">hasta las <strong>14:00</strong></span>
+              <span class="cutoff-badge cutoff-badge--next">mismo día</span>
+            </div>
+            <div class="cutoff-row">
+              <span class="cutoff-note">Después de las 14:00 → entrega al día siguiente</span>
+            </div>
+            <div class="cutoff-row">
+              <span class="cutoff-day">Sábados</span>
+              <span class="cutoff-time">hasta las <strong>11:00</strong></span>
+              <span class="cutoff-badge cutoff-badge--next">mismo día</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /coverage-grid -->
+    </div><!-- /coverage-inner -->
+  </section>
+
   <footer>
     <ul class="footer-links">
       <li><a href="https://app.repuestofijo.com">Buscador de Repuestos</a></li>
       <li><a href="https://app.repuestofijo.com/terminos" target="_blank" rel="noopener">Términos y Condiciones</a></li>
-      <li><a href="https://app.repuestofijo.com/privacidad" target="_blank" rel="noopener">Política de Privacidad</a>
-      </li>
-      <li><a href="https://app.repuestofijo.com/reclamaciones" target="_blank" rel="noopener">Libro de Reclamaciones</a>
-      </li>
+      <li><a href="https://app.repuestofijo.com/privacidad" target="_blank" rel="noopener">Política de Privacidad</a></li>
+      <li><button class="footer-faq-btn" onclick="document.getElementById('faq-modal').classList.add('is-open')" aria-haspopup="dialog">Preguntas Frecuentes</button></li>
     </ul>
     <div class="footer-social">
       <a href="https://www.linkedin.com/company/repuestofijo" target="_blank" class="social-link"
@@ -1615,10 +2000,133 @@
         </svg>
       </a>
     </div>
-    <div class="footer-meta text-center">RepuestoFijo S.A.C. · Lima, Perú · Contacto: soporte@repuestofijo.com</div>
     <div class="footer-text text-center">© 2026 RepuestoFijo · Todos los derechos reservados · Powered by ZettaThink
     </div>
   </footer>
+
+  <!-- =============================================
+       MODAL: PREGUNTAS FRECUENTES
+       ============================================= -->
+  <div id="faq-modal" class="faq-modal" role="dialog" aria-modal="true" aria-label="Preguntas frecuentes" style="display:none;">
+    <div class="faq-backdrop" onclick="closeFaqModal()"></div>
+    <div class="faq-panel">
+      <div class="faq-header">
+        <span class="section-tag" style="margin-bottom:0;">FAQ</span>
+        <h2 class="faq-title">Preguntas frecuentes</h2>
+        <button class="faq-close" onclick="closeFaqModal()" aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>¿Cómo hago un pedido?</span>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Busca tu repuesto por marca, modelo y motor, o directamente por el código de la pieza en la app. Seleccionas lo que necesitas, confirmas el pedido y listo — nosotros coordinamos la recogida de cada almacén. Sin llamadas, sin vueltas.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>¿En cuánto tiempo llega mi pedido?</span>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Depende de tu distrito. Para zonas cercanas (Rímac, Breña, La Victoria y otros 7 más), pedidos antes de las <strong>17:00</strong> llegan el <strong>mismo día</strong>. Zonas intermedias tienen corte a las <strong>16:00</strong>, y distritos alejados a las <strong>14:00</strong>. Después de esos horarios, la entrega es al día siguiente hábil.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>¿Cómo pago y recibo mi comprobante?</span>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Aceptamos pagos en línea con tarjeta de crédito y débito a través de la pasarela segura Culqi. Al confirmar tu pedido puedes solicitar <strong>boleta o factura electrónica</strong>, la cual se emite automáticamente a tu nombre o razón social y puedes descargarla desde tu cuenta.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>¿Qué pasa si una pieza llega equivocada o dañada?</span>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Entra a <strong>Mis Pedidos</strong> en la app, selecciona el pedido y pulsa <strong>"Reportar un problema"</strong>. Adjunta una foto y nuestro equipo lo atiende el mismo día hábil. Todos los repuestos tienen garantía de producto correcto.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>¿Necesito registrarme para hacer un pedido?</span>
+            <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Sí. Entras con tu cuenta de Google y, en tu primer pedido, validamos tu DNI o RUC y tu celular con un código por WhatsApp. Se hace una sola vez.</p>
+          </div>
+        </div>
+
+      </div><!-- /faq-list -->
+
+      <div class="faq-footer-cta">
+        <a href="https://app.repuestofijo.com" class="btn-cta" style="font-size:13px;padding:12px 28px;">Buscar repuestos ahora &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Schema.org FAQPage JSON-LD para Google Rich Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cómo hago un pedido?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Busca tu repuesto por marca, modelo y motor, o directamente por el código de la pieza en la app. Seleccionas lo que necesitas, confirmas el pedido y listo — nosotros coordinamos la recogida de cada almacén. Sin llamadas, sin vueltas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿En cuánto tiempo llega mi pedido?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depende de tu distrito. Para zonas cercanas (Rímac, Breña, La Victoria y otros 7 más), pedidos antes de las 17:00 llegan el mismo día. Zonas intermedias tienen corte a las 16:00, y distritos alejados a las 14:00. Después de esos horarios, la entrega es al día siguiente hábil."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo pago y recibo mi comprobante?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aceptamos pagos en línea con tarjeta de crédito y débito a través de la pasarela segura Culqi. Al confirmar tu pedido puedes solicitar boleta o factura electrónica, la cual se emite automáticamente a tu nombre o razón social y puedes descargarla desde tu cuenta."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué pasa si una pieza llega equivocada o dañada?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Entra a Mis Pedidos en la app, selecciona el pedido y pulsa \"Reportar un problema\". Adjunta una foto y nuestro equipo lo atiende el mismo día hábil. Todos los repuestos tienen garantía de producto correcto."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Necesito registrarme para hacer un pedido?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Entras con tu cuenta de Google y, en tu primer pedido, validamos tu DNI o RUC y tu celular con un código por WhatsApp. Se hace una sola vez."
+        }
+      }
+    ]
+  }
+  </script>
 
   <!-- Analytics diferidos — no bloquean render -->
   <script>
@@ -1641,77 +2149,16 @@
       })(window, document, 'clarity', 'script', 'w0ymql6yu9');
     });
   </script>
-  <!-- GSAP + Lottie + datos de animación: al final del body, no bloquean render -->
+  <!-- GSAP + ScrollTrigger + Lottie -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-  <!-- box_data.js (346KB Lottie data) cargado solo cuando el usuario llega a esa sección -->
-  <script>
-    (function () {
-      var loaded = false;
-      var observer = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting && !loaded) {
-          loaded = true;
-          observer.disconnect();
-          var s = document.createElement('script');
-          s.src = './box_data.js';
-          s.onload = function () {
-            // Iniciar Lottie solo cuando los datos están disponibles
-            if (typeof lottie !== 'undefined' && typeof boxAnimationData !== 'undefined') {
-              window._initLottie && window._initLottie();
-            }
-            // Lottie (17KB) + box_data.js (346KB) se cargan solo cuando el usuario
-            // está por llegar a #anim-section, no en el arranque de la página.
-            // Esto saca ~360KB de JS del camino crítico inicial (mejora TBT/LCP en mobile).
-            let lottieBox = null;
-            let lottieReady = null;
 
-            function loadAnimAssets() {
-              if (lottieReady) return lottieReady;
-              lottieReady = new Promise((resolve) => {
-                const lottieScript = document.createElement('script');
-                lottieScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js';
-                lottieScript.onload = () => {
-                  const dataScript = document.createElement('script');
-                  dataScript.src = './box_data.js';
-                  dataScript.onload = () => {
-                    lottieBox = lottie.loadAnimation({
-                      container: document.getElementById('lottie-box'),
-                      renderer: 'svg',
-                      loop: false,
-                      autoplay: false,
-                      animationData: boxAnimationData
-                    });
-                    resolve();
-                  };
-                  document.body.appendChild(s);
-                  document.body.appendChild(dataScript);
-                };
-                document.body.appendChild(lottieScript);
-              });
-              return lottieReady;
-            }
-
-            // Precarga cuando el usuario está a ~1 pantalla de distancia de la sección
-            const animSectionEl = document.getElementById('anim-section');
-            const animPreloadObserver = new IntersectionObserver((entries) => {
-              entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                  loadAnimAssets();
-                  animPreloadObserver.disconnect();
-                }
-              }, { rootMargin: '200px' });
-              var target = document.getElementById('anim-section');
-              if (target) observer.observe(target);
-            })();
-          });
-    }, { rootMargin: '600px 0px' });
-    if (animSectionEl) animPreloadObserver.observe(animSectionEl);
-  </script>
   <script>
     gsap.registerPlugin(ScrollTrigger);
 
-    const cursor = document.getElementById('cursor');
+    /* ── Cursor personalizado ── */
+    const cursor     = document.getElementById('cursor');
     const cursorRing = document.getElementById('cursor-ring');
     let mx = 0, my = 0, rx = 0, ry = 0;
     document.addEventListener('mousemove', e => {
@@ -1725,78 +2172,93 @@
     });
     document.querySelectorAll('a, button').forEach(el => {
       el.addEventListener('mouseenter', () => { gsap.to(cursor, { scale: 2.5, duration: .2 }); gsap.to(cursorRing, { scale: 1.5, duration: .2 }); });
-      el.addEventListener('mouseleave', () => { gsap.to(cursor, { scale: 1, duration: .2 }); gsap.to(cursorRing, { scale: 1, duration: .2 }); });
+      el.addEventListener('mouseleave', () => { gsap.to(cursor, { scale: 1,   duration: .2 }); gsap.to(cursorRing, { scale: 1,   duration: .2 }); });
     });
 
-    // Efecto Flotación (estilo Planetono) para piezas con variaciones
+    /* ── Flotación de piezas (estilo Planetono) ── */
     gsap.utils.toArray('.piece.isolated .piece-icon').forEach((el, i) => {
       gsap.to(el, {
         y: i % 2 === 0 ? '-=20' : '+=15',
         rotation: i % 2 === 0 ? 8 : -6,
         duration: 2.5 + (i * 0.4),
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
+        repeat: -1, yoyo: true, ease: 'sine.inOut'
       });
     });
 
-    // Parallax con el mouse (estilo Planetono)
-    document.addEventListener('mousemove', (e) => {
-      const x = (e.clientX - window.innerWidth / 2) / 30;
+    /* ── Parallax con el mouse ── */
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX - window.innerWidth  / 2) / 30;
       const y = (e.clientY - window.innerHeight / 2) / 30;
-
       gsap.to('.piece-icon', {
         x: (i) => x * (i + 1) * 0.4,
         y: (i) => y * (i + 1) * 0.4,
         rotateX: -y * 0.5,
-        rotateY: x * 0.5,
-        duration: 1,
-        ease: 'power2.out'
+        rotateY:  x * 0.5,
+        duration: 1, ease: 'power2.out'
       });
     });
 
+    /* ── Animaciones de entrada (hero + problemas + transición) ── */
     gsap.timeline({ delay: 0.3 })
-      .to('#hero-tag', { opacity: 1, y: 0, duration: .8, ease: 'power3.out' })
-      .to('#hero-h1', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, '-=.4')
-      .to(['#prob1', '#prob2', '#prob3'], { opacity: 1, y: 0, duration: .8, ease: 'power3.out', stagger: 0.15 }, '-=.6');
+      .to('#hero-tag',  { opacity: 1, y: 0, duration: .8, ease: 'power3.out' })
+      .to('#hero-h1',   { opacity: 1, y: 0, duration: 1,  ease: 'power3.out' }, '-=.4')
+      .to(['#prob1','#prob2','#prob3'], { opacity: 1, y: 0, duration: .8, ease: 'power3.out', stagger: 0.15 }, '-=.6');
 
-    // PROBLEMAS
-    gsap.utils.toArray(['#prob1', '#prob2', '#prob3']).forEach((el, i) => {
-      gsap.to(el, { opacity: 1, y: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' }, delay: i * .12 });
+    gsap.utils.toArray(['#prob1','#prob2','#prob3']).forEach((el, i) => {
+      gsap.to(el, { opacity: 1, y: 0, duration: .8, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%' }, delay: i * .12 });
     });
 
-    // TRANSICIÓN
     gsap.timeline({ scrollTrigger: { trigger: '.transition-section', start: 'top 80%' } })
-      .from('#trans-tag', { opacity: 0, y: 16, duration: .6, ease: 'power3.out' })
+      .from('#trans-tag',   { opacity: 0, y: 16, duration: .6, ease: 'power3.out' })
       .from('#trans-title', { opacity: 0, y: 40, duration: .9, ease: 'power3.out' }, '-=.3');
 
-    // Lottie
-    const lottieBox = lottie.loadAnimation({
-      container: document.getElementById('lottie-box'),
-      renderer: 'svg',
-      loop: false,
-      autoplay: false,
-      animationData: boxAnimationData
-    });
-    // Aseguramos que Lottie/box_data.js estén cargados antes de que el usuario
-    // llegue al punto del timeline donde se necesita el frame de la caja.
-    loadAnimAssets();
+    /* ── Lottie: carga diferida de box_data.js ── */
+    let lottieBox   = null;
+    let boxReady    = false;
 
-    // ANIMATION SEC
+    function initLottie() {
+      if (boxReady || typeof boxAnimationData === 'undefined') return;
+      boxReady = true;
+      lottieBox = lottie.loadAnimation({
+        container: document.getElementById('lottie-box'),
+        renderer:  'svg',
+        loop:      false,
+        autoplay:  false,
+        animationData: boxAnimationData
+      });
+    }
+
+    // Carga box_data.js solo cuando el usuario se acerca a la sección
+    (function () {
+      var loaded = false;
+      var obs = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !loaded) {
+          loaded = true;
+          obs.disconnect();
+          var s = document.createElement('script');
+          s.src = './box_data.js';
+          s.onload = initLottie;
+          document.body.appendChild(s);
+        }
+      }, { rootMargin: '600px 0px' });
+      var target = document.getElementById('anim-section');
+      if (target) obs.observe(target);
+    })();
+
+    /* ── Timeline principal de la sección animada ── */
     const animTl = gsap.timeline({
       scrollTrigger: {
         trigger: '#anim-section',
         start: 'top top',
-        end: 'bottom bottom',
+        end:   'bottom bottom',
         scrub: 1.5,
       }
     });
 
-    // Proxy object to animate Lottie frames
     const boxFrame = { frame: 0 };
-
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    const targetTop = isMobile ? '55%' : '80%';
+    const isMobile  = window.matchMedia('(max-width: 768px)').matches;
+    const targetTop  = isMobile ? '55%' : '80%';
     const targetPeak = isMobile ? '35%' : '45%';
 
     animTl
@@ -1806,75 +2268,87 @@
       .to('#piece3', { opacity: 1, duration: .6 }, 1.2)
       .to('#piece4', { opacity: 1, duration: .6 }, 1.4)
       .to('#box-wrap', { opacity: 1, scale: 1, duration: 1, ease: 'back.out(1.7)' }, 2.2)
-      // Animación para que la caja APAREZCA Y SE ABRA simultáneamente
       .to(boxFrame, {
-        frame: 80, // Mitad de la animación (caja abierta)
-        duration: 1.0,
-        ease: "none",
+        frame: 80, duration: 1.0, ease: 'none',
         onUpdate: () => { if (lottieBox) lottieBox.goToAndStop(boxFrame.frame, true); }
       }, 2.2)
-
       .to('#anim-label-1', { opacity: 0, duration: 0.5 }, 2.8)
       .to('#anim-label-2', { opacity: 1, duration: 0.8 }, 3.0)
-
-      // Desaparecer títulos de proveedores apenas empiezan a moverse
-      .to('.piece-prov', { opacity: 0, duration: 0.4 }, 3.2)
-
-      // Animación de los productos entrando con TRAYECTORIA CURVA (Parábola)
-      // Pieza 1 (arriba izquierda) - Cae con curva
+      .to('.piece-prov',   { opacity: 0, duration: 0.4 }, 3.2)
       .to('#piece1', { left: '50%', xPercent: -50, yPercent: -50, scale: 0.1, duration: 1.3, ease: 'sine.inOut' }, 3.2)
       .to('#piece1', { top: targetTop, duration: 1.3, ease: 'power2.in' }, 3.2)
-
-      // Pieza 2 (arriba derecha) - Cae con curva
       .to('#piece2', { right: 'auto', left: '50%', xPercent: -50, yPercent: -50, scale: 0.1, duration: 1.3, ease: 'sine.inOut' }, 3.2)
       .to('#piece2', { top: targetTop, duration: 1.3, ease: 'power2.in' }, 3.2)
-
-      // Pieza 3 (abajo izquierda) - Sube ligeramente y luego cae (arco)
       .to('#piece3', { left: '50%', xPercent: -50, yPercent: -50, scale: 0.1, duration: 1.3, ease: 'sine.inOut' }, 3.2)
-      .to('#piece3', {
-        keyframes: [
-          { top: targetPeak, duration: 0.6, ease: 'sine.out' },
-          { top: targetTop, duration: 0.7, ease: 'power2.in' }
-        ]
-      }, 3.2)
-
-      // Pieza 4 (abajo derecha) - Sube ligeramente y luego cae (arco)
+      .to('#piece3', { keyframes: [{ top: targetPeak, duration: 0.6, ease: 'sine.out' }, { top: targetTop, duration: 0.7, ease: 'power2.in' }] }, 3.2)
       .to('#piece4', { right: 'auto', left: '50%', xPercent: -50, yPercent: -50, scale: 0.1, duration: 1.3, ease: 'sine.inOut' }, 3.2)
-      .to('#piece4', {
-        keyframes: [
-          { top: targetPeak, duration: 0.6, ease: 'sine.out' },
-          { top: targetTop, duration: 0.7, ease: 'power2.in' }
-        ]
-      }, 3.2)
-
-      // Desaparición total de los productos exactamente cuando "caen" en la caja
-      .to(['#piece1', '#piece2', '#piece3', '#piece4'], { opacity: 0, scale: 0, duration: 0.2 }, 4.4)
-
-      // Animación de la caja CERRÁNDOSE (después de que ingresan los productos)
+      .to('#piece4', { keyframes: [{ top: targetPeak, duration: 0.6, ease: 'sine.out' }, { top: targetTop, duration: 0.7, ease: 'power2.in' }] }, 3.2)
+      .to(['#piece1','#piece2','#piece3','#piece4'], { opacity: 0, scale: 0, duration: 0.2 }, 4.4)
       .to(boxFrame, {
-        frame: 160,
-        duration: 1.5,
-        ease: "power2.inOut",
+        frame: 160, duration: 1.5, ease: 'power2.inOut',
         onUpdate: () => { if (lottieBox) lottieBox.goToAndStop(boxFrame.frame, true); }
       }, 4.7)
-      .to('#box-wrap', { scale: 1.2, duration: .35, ease: 'back.out(3)' }, 6.0)
-      .to('#box-wrap', { scale: 1, duration: .3 }, 6.35)
-      .to('#anim-label-2', { opacity: 0, duration: 0.4 }, 5.8)
-      .to('#anim-label-final', { opacity: 1, duration: 1 }, 6.2)
-      .to(['#p1', '#p2', '#p3', '#p4', '#p5', '#p6', '#p7', '#p8'], { opacity: 1, scale: 4, x: 'random(-80,80)', y: 'random(-80,80)', duration: .6, stagger: .04 }, 6.3)
-      .to(['#p1', '#p2', '#p3', '#p4', '#p5', '#p6', '#p7', '#p8'], { opacity: 0, duration: .5 }, 6.9)
-      .to('#box-wrap', { scale: 0, opacity: 0, duration: 0.5, ease: 'power2.in' }, 7.5)
-      .to('#anim-label-final', { opacity: 0, duration: .5 }, 7.5);
+      .to('#box-wrap',       { scale: 1.2, duration: .35, ease: 'back.out(3)' }, 6.0)
+      .to('#box-wrap',       { scale: 1,   duration: .3 }, 6.35)
+      .to('#anim-label-2',   { opacity: 0, duration: 0.4 }, 5.8)
+      .to('#anim-label-final',{ opacity: 1, duration: 1  }, 6.2)
+      .to(['#p1','#p2','#p3','#p4','#p5','#p6','#p7','#p8'], { opacity: 1, scale: 4, x: 'random(-80,80)', y: 'random(-80,80)', duration: .6, stagger: .04 }, 6.3)
+      .to(['#p1','#p2','#p3','#p4','#p5','#p6','#p7','#p8'], { opacity: 0, duration: .5 }, 6.9)
+      .to('#box-wrap',        { scale: 0, opacity: 0, duration: 0.5, ease: 'power2.in' }, 7.5)
+      .to('#anim-label-final',{ opacity: 0, duration: .5 }, 7.5);
 
-    gsap.utils.toArray(['#step1', '#step2', '#step3']).forEach((el, i) => {
-      gsap.to(el, { opacity: 1, y: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' }, delay: i * .15 });
+    /* ── Pasos y perks ── */
+    gsap.utils.toArray(['#step1','#step2','#step3']).forEach((el, i) => {
+      gsap.to(el, { opacity: 1, y: 0, duration: .8, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%' }, delay: i * .15 });
     });
-
-    gsap.utils.toArray(['#perk2', '#perk3', '#perk4']).forEach((el, i) => {
-      gsap.to(el, { opacity: 1, x: 0, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' }, delay: i * .1 });
+    gsap.utils.toArray(['#perk2','#perk3','#perk4']).forEach((el, i) => {
+      gsap.to(el, { opacity: 1, x: 0, duration: .7, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' }, delay: i * .1 });
     });
-
     gsap.to('#why-cta', { opacity: 1, duration: .8, scrollTrigger: { trigger: '#why-cta', start: 'top 80%' } });
+  </script>
+
+  <!-- FAQ Modal Logic -->
+  <script>
+    function closeFaqModal() {
+      const modal = document.getElementById('faq-modal');
+      modal.classList.remove('is-open');
+    }
+
+    // ESC para cerrar
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeFaqModal();
+    });
+
+    // Acordeón FAQ
+    document.querySelectorAll('.faq-q').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const expanded = this.getAttribute('aria-expanded') === 'true';
+        // Cierra todos
+        document.querySelectorAll('.faq-q').forEach(function(b) {
+          b.setAttribute('aria-expanded', 'false');
+          b.nextElementSibling.classList.remove('is-open');
+        });
+        // Si no estaba abierto, ábrelo
+        if (!expanded) {
+          this.setAttribute('aria-expanded', 'true');
+          this.nextElementSibling.classList.add('is-open');
+        }
+      });
+    });
+
+    // El cursor custom también aplica al modal
+    document.querySelectorAll('.faq-modal a, .faq-modal button').forEach(function(el) {
+      el.addEventListener('mouseenter', function() {
+        gsap && gsap.to(document.getElementById('cursor'), { scale: 2.5, duration: .2 });
+        gsap && gsap.to(document.getElementById('cursor-ring'), { scale: 1.5, duration: .2 });
+      });
+      el.addEventListener('mouseleave', function() {
+        gsap && gsap.to(document.getElementById('cursor'), { scale: 1, duration: .2 });
+        gsap && gsap.to(document.getElementById('cursor-ring'), { scale: 1, duration: .2 });
+      });
+    });
   </script>
 </body>
 

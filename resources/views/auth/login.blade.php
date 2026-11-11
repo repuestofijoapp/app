@@ -156,5 +156,4 @@
             </div>
         </div>
     </div>
-    @vite('resources/js/passkeys.js')
 @endsection

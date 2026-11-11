@@ -860,20 +860,25 @@
                             <div class="d-flex justify-content-between align-items-start gap-3">
                                 <div class="d-flex align-items-center gap-3">
                                     <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-                                        style="width: 32px; height: 32px; background: {{ $addr['type'] === 'lima' ? 'rgba(0,214,143,0.1)' : 'rgba(59,130,246,0.1)' }};">
-                                        <i class="fas {{ $addr['type'] === 'lima' ? 'fa-motorcycle' : 'fa-bus' }} {{ $addr['type'] === 'lima' ? 'text-green-400' : 'text-blue-400' }}"
+                                        style="width: 32px; height: 32px; background: {{ ($addr['type'] ?? 'lima') === 'lima' ? 'rgba(0,214,143,0.1)' : 'rgba(59,130,246,0.1)' }};">
+                                        <i class="fas {{ ($addr['type'] ?? 'lima') === 'lima' ? 'fa-motorcycle' : 'fa-bus' }} {{ ($addr['type'] ?? 'lima') === 'lima' ? 'text-green-400' : 'text-blue-400' }}"
                                             style="font-size: 0.8rem;"></i>
                                     </div>
                                     <div>
-                                        <div class="text-white fw-bold small text-uppercase ls-1">{{ $addr['label'] }}</div>
-                                        @if($addr['type'] === 'lima')
-                                            <div class="small text-white-50 mt-1">{{ $addr['address'] }}, {{ $addr['district'] }}
+                                        <div class="text-white fw-bold small text-uppercase ls-1">
+                                            {{ $addr['label'] ?? ($addr['address'] ?? ($addr['direccion'] ?? 'Dirección')) }}
+                                        </div>
+                                        @if(($addr['type'] ?? 'lima') === 'lima')
+                                            <div class="small text-white-50 mt-1">
+                                                {{ $addr['address'] ?? ($addr['direccion'] ?? 'Sin dirección') }}{{ !empty($addr['district'] ?? ($addr['distrito'] ?? '')) ? ', ' . ($addr['district'] ?? $addr['distrito']) : '' }}
                                             </div>
                                         @else
                                             <div class="small text-white-50 mt-1">
-                                                Agencia: {{ $addr['agency'] }} · Ciudad: {{ $addr['city'] }}<br>
-                                                <span class="x-small">Consignado: {{ $addr['recipient_name'] }}
-                                                    ({{ $addr['recipient_dni'] }})</span>
+                                                Agencia: {{ $addr['agency'] ?? ($addr['agencia'] ?? '—') }} · Ciudad: {{ $addr['city'] ?? ($addr['ciudad'] ?? '—') }}<br>
+                                                @if(!empty($addr['recipient_name']))
+                                                    <span class="x-small">Consignado: {{ $addr['recipient_name'] }}
+                                                        {{ !empty($addr['recipient_dni']) ? '(' . $addr['recipient_dni'] . ')' : '' }}</span>
+                                                @endif
                                             </div>
                                         @endif
                                     </div>

@@ -325,4 +325,3 @@
         </p>
     </div>
 </div>
-@vite('resources/js/passkeys.js')
