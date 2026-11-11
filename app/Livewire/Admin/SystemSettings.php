@@ -14,6 +14,12 @@ class SystemSettings extends Component
 {
     use WithFileUploads;
 
+    // ── Modo Mantenimiento Blindado ───────────────────────────────────────
+    public bool $maintenance_mode = false;
+    public string $maintenance_title = '';
+    public string $maintenance_message = '';
+    public string $maintenance_estimated_end = '';
+
     // ── Módulo búsqueda por placa ──────────────────────────────────────────
     public $enable_plate_search = true;
 
@@ -43,6 +49,11 @@ class SystemSettings extends Component
         if (!auth()->user()->isAdmin()) {
             abort(403, 'Acceso denegado.');
         }
+
+        $this->maintenance_mode          = SystemSetting::getBool('maintenance_mode', false);
+        $this->maintenance_title         = SystemSetting::get('maintenance_title', 'Estamos mejorando nuestra plataforma') ?? '';
+        $this->maintenance_message       = SystemSetting::get('maintenance_message', 'RepuestoFijo se encuentra en una breve pausa programada por optimización de servidores y seguridad. Estaremos de vuelta muy pronto.') ?? '';
+        $this->maintenance_estimated_end = SystemSetting::get('maintenance_estimated_end', '') ?? '';
 
         $this->enable_plate_search = SystemSetting::getBool('enable_plate_search', true);
         $this->disabled_makes      = SystemSetting::getDisabledMakes();
@@ -127,6 +138,33 @@ class SystemSettings extends Component
         $this->enable_plate_search = !$this->enable_plate_search;
         SystemSetting::setBool('enable_plate_search', $this->enable_plate_search);
         session()->flash('success', 'Configuración de búsqueda por placa actualizada.');
+    }
+
+    public function toggleMaintenanceMode()
+    {
+        $this->maintenance_mode = !$this->maintenance_mode;
+        SystemSetting::setBool('maintenance_mode', $this->maintenance_mode);
+
+        $statusMsg = $this->maintenance_mode 
+            ? '⚠️ Modo Mantenimiento Blindado ACTIVADO. El público general, bots y atacantes están bloqueados (HTTP 503).' 
+            : '✅ Modo Mantenimiento DESACTIVADO. La plataforma pública está nuevamente online.';
+
+        $this->dispatch('notify', [
+            'type' => $this->maintenance_mode ? 'warning' : 'success',
+            'message' => $statusMsg
+        ]);
+    }
+
+    public function saveMaintenanceDetails()
+    {
+        SystemSetting::set('maintenance_title', trim($this->maintenance_title));
+        SystemSetting::set('maintenance_message', trim($this->maintenance_message));
+        SystemSetting::set('maintenance_estimated_end', trim($this->maintenance_estimated_end));
+
+        $this->dispatch('notify', [
+            'type' => 'success',
+            'message' => 'Detalles del aviso de mantenimiento guardados correctamente.'
+        ]);
     }
 
     // ── Banners ────────────────────────────────────────────────────────────

@@ -17,6 +17,77 @@
 
     <div class="row g-4">
 
+        {{-- ─── Modo Mantenimiento Blindado ────────────────────────────────── --}}
+        <div class="col-12">
+            <div class="card shadow-sm rounded-4"
+                style="background-color: var(--surface); border: 1px solid {{ $maintenance_mode ? 'rgba(239, 68, 68, 0.4)' : 'rgba(255, 255, 255, 0.1)' }};">
+                <div class="card-body p-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="p-3 rounded-3 d-flex align-items-center justify-content-center"
+                                style="width: 48px; height: 48px; background: {{ $maintenance_mode ? 'rgba(239, 68, 68, 0.2)' : 'rgba(16, 185, 129, 0.15)' }};">
+                                <i class="fas {{ $maintenance_mode ? 'fa-shield-virus text-danger' : 'fa-shield-alt text-success' }} fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold text-white mb-1 d-flex align-items-center gap-2" style="font-family: 'Syne', sans-serif;">
+                                    Modo Mantenimiento Blindado
+                                    @if($maintenance_mode)
+                                        <span class="badge bg-danger text-white extra-small px-2 py-1">ACTIVO (BLOQUEO 503)</span>
+                                    @else
+                                        <span class="badge bg-success bg-opacity-20 text-success extra-small px-2 py-1">DESACTIVADO (ONLINE)</span>
+                                    @endif
+                                </h5>
+                                <p class="text-white small mb-0 opacity-75">
+                                    Bloquea el acceso a visitantes, clientes y bots con respuesta blindada HTTP 503. 
+                                    <strong>Los administradores siempre pueden iniciar sesión y operar el panel normalmente.</strong>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="form-check form-switch fs-3 mb-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="maintenanceSwitch"
+                                wire:click="toggleMaintenanceMode" {{ $maintenance_mode ? 'checked' : '' }}
+                                style="cursor: pointer; {{ $maintenance_mode ? 'background-color: #ef4444; border-color: #ef4444;' : '' }}">
+                        </div>
+                    </div>
+
+                    @if($maintenance_mode)
+                        <div class="p-3 rounded-3 mb-3" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25);">
+                            <div class="d-flex align-items-center gap-2 text-danger fw-bold small mb-1">
+                                <i class="fas fa-exclamation-triangle"></i> La plataforma pública está bloqueada
+                            </div>
+                            <p class="text-white extra-small mb-0 opacity-90">
+                                Cualquier usuario no autenticado que intente entrar al catálogo, inicio o rutas públicas verá la pantalla oficial de mantenimiento 503. Tu sesión de Administrador está protegida y no se ve afectada.
+                            </p>
+                        </div>
+                    @endif
+
+                    <div class="row g-3 pt-2 border-top border-light border-opacity-10">
+                        <div class="col-md-4">
+                            <label class="form-label text-white extra-small fw-bold text-uppercase">Título del Aviso</label>
+                            <input type="text" class="form-control form-control-sm bg-dark bg-opacity-50 border-secondary border-opacity-25 text-white rounded-3"
+                                wire:model="maintenance_title" placeholder="Ej: Estamos mejorando nuestra plataforma">
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label text-white extra-small fw-bold text-uppercase">Mensaje Visible</label>
+                            <input type="text" class="form-control form-control-sm bg-dark bg-opacity-50 border-secondary border-opacity-25 text-white rounded-3"
+                                wire:model="maintenance_message" placeholder="Mensaje para los clientes...">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label text-white extra-small fw-bold text-uppercase">Retorno Estimado (Opcional)</label>
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control bg-dark bg-opacity-50 border-secondary border-opacity-25 text-white rounded-start-3"
+                                    wire:model="maintenance_estimated_end" placeholder="Ej: Hoy a las 18:00">
+                                <button type="button" wire:click="saveMaintenanceDetails" class="btn btn-primary rounded-end-3" style="background: var(--accent-red); border:none;">
+                                    <i class="fas fa-save me-1"></i> Guardar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         {{-- ─── Módulo de Búsqueda ──────────────────────────────────────── --}}
         <div class="col-md-6">
             <div class="card border-secondary border-opacity-25 shadow-sm rounded-4 h-100"

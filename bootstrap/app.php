@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\EnsureSingleSession::class,
             \App\Http\Middleware\CheckOnboarding::class,
             \App\Http\Middleware\LogAccess::class,
+            \App\Http\Middleware\ShieldedMaintenanceMiddleware::class,
         ]);
 
         $middleware->validateCsrfTokens(except: [
