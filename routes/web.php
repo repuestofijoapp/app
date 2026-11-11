@@ -63,6 +63,16 @@ Route::middleware(['auth'])->group(function () {
         return view('mechanic.dashboard');
     })->name('mechanic.dashboard');
 
+    // ── Passkeys: listar las llaves del usuario autenticado (JSON) ──────
+    Route::get('/user/passkeys', function () {
+        $passkeys = auth()->user()->passkeys()->latest()->get()->map(fn($pk) => [
+            'id'           => $pk->id,
+            'name'         => $pk->name,
+            'last_used_at' => $pk->last_used_at?->toIso8601String(),
+        ]);
+        return response()->json($passkeys);
+    })->name('user.passkeys.index');
+
     // HIDDEN ADMIN ROUTES
     Route::middleware(['admin.security'])->group(function () {
         Route::get('/Ayoro-sape-{secret}/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('admin.dashboard');

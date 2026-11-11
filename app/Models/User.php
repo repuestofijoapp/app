@@ -8,10 +8,12 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use App\Enums\UserRole;
+use Laravel\Passkeys\Contracts\PasskeyUser;
+use Laravel\Passkeys\PasskeyAuthenticatable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements PasskeyUser
 {
-    use HasFactory, Notifiable, SoftDeletes;
+    use HasFactory, Notifiable, SoftDeletes, PasskeyAuthenticatable;
 
     protected $fillable = [
         'name',
@@ -131,7 +133,38 @@ class User extends Authenticatable
     /** Devuelve las addresses guardadas, el más reciente primero */
     public function getSavedAddresses(): array
     {
-        return $this->saved_addresses ?? [];
+        $addresses = $this->saved_addresses ?? [];
+        if (!is_array($addresses)) {
+            return [];
+        }
+
+        return array_map(function ($addr) {
+            if (!is_array($addr)) {
+                return [
+                    'label'   => (string) $addr,
+                    'type'    => 'lima',
+                    'address' => (string) $addr,
+                ];
+            }
+
+            $type  = $addr['type'] ?? 'lima';
+            $label = $addr['label'] ?? null;
+            if (empty($label)) {
+                if ($type === 'lima') {
+                    $dist = $addr['district'] ?? ($addr['distrito'] ?? '');
+                    $dir  = $addr['address'] ?? ($addr['direccion'] ?? 'Dirección');
+                    $label = trim(($dist ? $dist . ' — ' : '') . $dir);
+                } else {
+                    $city   = $addr['city'] ?? ($addr['ciudad'] ?? '');
+                    $agency = $addr['agency'] ?? ($addr['agencia'] ?? '');
+                    $label  = trim(($city ? $city . ' ' : '') . ($agency ? 'vía ' . $agency : 'Provincia'));
+                }
+            }
+
+            $addr['label'] = $label ?: 'Dirección Guardada';
+            $addr['type']  = $type;
+            return $addr;
+        }, $addresses);
     }
 
     /**

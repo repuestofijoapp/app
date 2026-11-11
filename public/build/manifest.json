@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-BnUDqqEe.css",
+    "file": "assets/app-BCWP_PyC.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -12,6 +12,12 @@
     "file": "assets/app-CRjt_5EG.js",
     "name": "app",
     "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/passkeys.js": {
+    "file": "assets/passkeys-BRaxwW2y.js",
+    "name": "passkeys",
+    "src": "resources/js/passkeys.js",
     "isEntry": true
   }
 }

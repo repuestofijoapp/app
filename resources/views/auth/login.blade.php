@@ -91,7 +91,7 @@
 
                         <div class="mb-3 mb-md-4">
                             <label for="email" class="form-label extra-small text-white text-uppercase fw-bold ls-1">Correo Electrónico</label>
-                            <input type="email" class="form-control bg-dark bg-opacity-25 border-light border-opacity-10 text-white rounded-3 py-2 py-md-3" id="email" name="email" required autofocus placeholder="nombre@ejemplo.com" style="border-color: rgba(255,255,255,0.1); background-color: rgba(0,0,0,0.2);">
+                            <input type="email" class="form-control bg-dark bg-opacity-25 border-light border-opacity-10 text-white rounded-3 py-2 py-md-3" id="email" name="email" required autofocus placeholder="nombre@ejemplo.com" autocomplete="email webauthn" style="border-color: rgba(255,255,255,0.1); background-color: rgba(0,0,0,0.2);">
                         </div>
 
                         <div class="mb-3 mb-md-4">
@@ -110,6 +110,44 @@
                             </button>
                         </div>
                     </form>
+
+                    {{-- Divisor --}}
+                    <div class="d-flex align-items-center gap-3 my-4">
+                        <div class="flex-grow-1" style="height:1px;background:rgba(255,255,255,0.1);"></div>
+                        <span class="extra-small text-white opacity-40 fw-semibold text-uppercase ls-1" style="font-size:0.65rem;">o</span>
+                        <div class="flex-grow-1" style="height:1px;background:rgba(255,255,255,0.1);"></div>
+                    </div>
+
+                    {{-- Botón Passkey / Huella --}}
+                    <div class="d-grid">
+                        <button id="passkey-login-btn"
+                                type="button"
+                                class="btn fw-bold py-2 py-md-3 rounded-3 d-flex align-items-center justify-content-center gap-2"
+                                style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color:#fff; font-family:'Syne',sans-serif; transition: all 0.3s;"
+                                onmouseover="this.style.background='rgba(255,255,255,0.12)'"
+                                onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+                            {{-- Icono dinámico: huella en móvil, llave en desktop --}}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.85;">
+                                <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                                <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                                <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                                <path d="M2 12a10 10 0 0 1 18-6"/>
+                                <path d="M2 17h2a10 10 0 0 0 9 5"/>
+                                <path d="M2 22v-3c0-1.66 1.56-3 3.5-3h4"/>
+                                <circle cx="12" cy="12" r="1"/>
+                            </svg>
+                            Ingresar con Huella / Passkey
+                        </button>
+
+                        {{-- Loading spinner --}}
+                        <div id="passkey-login-loading" class="d-none justify-content-center align-items-center gap-2 mt-2 text-white opacity-60" style="font-size:0.8rem;">
+                            <div class="spinner-border spinner-border-sm" role="status"></div>
+                            Verificando huella...
+                        </div>
+
+                        {{-- Error message --}}
+                        <p id="passkey-login-error" class="text-center mt-2 mb-0" style="color:#ff7a7a;font-size:0.78rem;min-height:1rem;"></p>
+                    </div>
                 </div>
             </div>
             
@@ -118,4 +156,5 @@
             </div>
         </div>
     </div>
+    @vite('resources/js/passkeys.js')
 @endsection
