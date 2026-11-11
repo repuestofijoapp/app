@@ -74,7 +74,6 @@ class Profile extends Component
 
     public function render()
     {
-        $passkeys = auth()->user()?->passkeys()->latest()->get() ?? collect();
-        return view('livewire.admin.profile', compact('passkeys'));
+        return view('livewire.admin.profile');
     }
 }

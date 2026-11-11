@@ -13,11 +13,5 @@
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
-  },
-  "resources/js/passkeys.js": {
-    "file": "assets/passkeys-BRaxwW2y.js",
-    "name": "passkeys",
-    "src": "resources/js/passkeys.js",
-    "isEntry": true
   }
 }

@@ -3,8 +3,7 @@
 @section('content')
     <style>
         body, html {
-            overflow: hidden !important;
-            height: 100%;
+            min-height: 100%;
         }
         
         input::placeholder {
@@ -18,7 +17,7 @@
         input:-ms-input-placeholder { color: rgba(255, 255, 255, 0.8) !important; }
 
         .login-logo {
-            height: 60px;
+            height: 55px;
             filter: drop-shadow(0 0 15px rgba(190,60,59,0.4));
             transition: all 0.3s ease;
         }
@@ -30,13 +29,11 @@
 
         @media (max-width: 768px) {
             .login-container {
-                width: 90%;
+                width: 92%;
                 min-width: 300px;
-                /* Add a slight top offset if needed, but flex-center is usually best */
-                margin-top: -5vh; 
             }
             .login-logo {
-                height: 35px;
+                height: 40px;
             }
             .mb-5 {
                 margin-bottom: 1.25rem !important;
@@ -44,22 +41,13 @@
             .card-body {
                 padding: 1.25rem !important;
             }
-            .mt-5 {
-                margin-top: 1.25rem !important;
-            }
-            .mt-4 {
-                margin-top: 0.75rem !important;
-            }
-            .mt-3 {
-                margin-top: 0.75rem !important;
-            }
         }
     </style>
 
-    <div class="d-flex flex-column justify-content-center align-items-center vh-100 m-0 overflow-hidden" style="background: transparent;">
+    <div class="d-flex flex-column justify-content-center align-items-center min-vh-100 py-4 m-0" style="background: transparent;">
         <div class="login-container">
             <!-- App Logo -->
-            <div class="text-center mb-5">
+            <div class="text-center mb-4">
                 <img src="{{ asset('images/logo.png') }}" alt="RepuestoFijo Logo" class="login-logo">
             </div>
 
@@ -112,52 +100,26 @@
                     </form>
 
                     {{-- Divisor --}}
-                    <div class="d-flex align-items-center gap-3 my-4">
+                    <div id="login-divider" class="d-flex align-items-center gap-3 my-4">
                         <div class="flex-grow-1" style="height:1px;background:rgba(255,255,255,0.1);"></div>
                         <span class="extra-small text-white opacity-40 fw-semibold text-uppercase ls-1" style="font-size:0.65rem;">o</span>
                         <div class="flex-grow-1" style="height:1px;background:rgba(255,255,255,0.1);"></div>
                     </div>
 
-                    {{-- Botón Passkey / Huella --}}
-                    <div class="d-grid gap-2">
-                        <button id="passkey-login-btn"
-                                type="button"
-                                class="btn fw-bold py-2 py-md-3 rounded-3 d-flex align-items-center justify-content-center gap-2"
-                                style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color:#fff; font-family:'Syne',sans-serif; transition: all 0.3s;"
-                                onmouseover="this.style.background='rgba(255,255,255,0.12)'"
-                                onmouseout="this.style.background='rgba(255,255,255,0.06)'">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.85;">
-                                <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
-                                <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
-                                <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
-                                <path d="M2 12a10 10 0 0 1 18-6"/>
-                                <path d="M2 17h2a10 10 0 0 0 9 5"/>
-                                <path d="M2 22v-3c0-1.66 1.56-3 3.5-3h4"/>
-                                <circle cx="12" cy="12" r="1"/>
-                            </svg>
-                            Ingresar con Windows Hello / Passkey
-                        </button>
-
-                        {{-- Botón Magic Link 2FA por Correo/Móvil --}}
+                    {{-- Botón Aprobación por Celular / Correo --}}
+                    <div id="magic-btn-wrapper" class="d-grid">
                         <button id="magic-login-btn"
                                 type="button"
                                 onclick="requestMagicLink()"
-                                class="btn fw-semibold py-2 rounded-3 d-flex align-items-center justify-content-center gap-2"
-                                style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); color:#34d399; font-size:0.85rem; transition: all 0.3s;"
+                                class="btn fw-semibold py-2 py-md-3 rounded-3 d-flex align-items-center justify-content-center gap-2"
+                                style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); color:#34d399; font-size:0.88rem; font-family:'Syne',sans-serif; transition: all 0.3s;"
                                 onmouseover="this.style.background='rgba(16, 185, 129, 0.2)'"
                                 onmouseout="this.style.background='rgba(16, 185, 129, 0.1)'">
-                            <i class="fas fa-mobile-alt"></i>
-                            Aprobar con mi celular (Gmail / Huella)
+                            <i class="fas fa-mobile-alt text-success"></i>
+                            Aprobar con mi celular (Gmail)
                         </button>
 
-                        {{-- Loading spinner passkey --}}
-                        <div id="passkey-login-loading" class="d-none justify-content-center align-items-center gap-2 mt-2 text-white opacity-60" style="font-size:0.8rem;">
-                            <div class="spinner-border spinner-border-sm" role="status"></div>
-                            Verificando...
-                        </div>
-
-                        {{-- Error message passkey --}}
-                        <p id="passkey-login-error" class="text-center mt-1 mb-0" style="color:#ff7a7a;font-size:0.78rem;min-height:1rem;"></p>
+                        <p id="magic-login-error" class="text-center mt-2 mb-0" style="color:#ff7a7a;font-size:0.78rem;min-height:1rem;"></p>
                     </div>
 
                     {{-- Estado de espera Magic Link (Oculto inicialmente) --}}
@@ -206,7 +168,7 @@
             const emailInput = document.getElementById('email');
             const email = emailInput?.value?.trim();
             const btn = document.getElementById('magic-login-btn');
-            const errP = document.getElementById('passkey-login-error');
+            const errP = document.getElementById('magic-login-error');
 
             if (errP) errP.textContent = '';
 
@@ -244,8 +206,8 @@
 
                 // Éxito: ocultar formulario y mostrar estado de espera
                 document.querySelector('form[action="{{ route('login.post') }}"]').style.display = 'none';
-                document.querySelectorAll('.login-container .card-body > div')[0].style.display = 'none'; // divisor
-                document.querySelectorAll('.login-container .card-body > div')[1].style.display = 'none'; // botones huella
+                document.getElementById('login-divider').style.display = 'none';
+                document.getElementById('magic-btn-wrapper').style.display = 'none';
                 
                 const waitingView = document.getElementById('magic-waiting-view');
                 waitingView.style.display = 'block';
@@ -329,13 +291,13 @@
             if (magicTimerInterval) clearInterval(magicTimerInterval);
 
             document.querySelector('form[action="{{ route('login.post') }}"]').style.display = 'block';
-            document.querySelectorAll('.login-container .card-body > div')[0].style.display = 'flex';
-            document.querySelectorAll('.login-container .card-body > div')[1].style.display = 'grid';
+            document.getElementById('login-divider').style.display = 'flex';
+            document.getElementById('magic-btn-wrapper').style.display = 'grid';
             document.getElementById('magic-waiting-view').style.display = 'none';
 
             const btn = document.getElementById('magic-login-btn');
             btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-mobile-alt"></i> Aprobar con mi celular (Gmail / Huella)';
+            btn.innerHTML = '<i class="fas fa-mobile-alt text-success"></i> Aprobar con mi celular (Gmail)';
         }
     </script>
 @endsection

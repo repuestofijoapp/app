@@ -40,3 +40,4 @@ class MagicLoginToken extends Model
         return $this->status === 'pending' && !$this->isExpired();
     }
 }
+
