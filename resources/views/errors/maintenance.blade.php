@@ -8,14 +8,12 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --bg-outer: #080B11;
-            --card-top: #111522;
-            --card-bottom: #161b2a;
-            --border: rgba(255, 255, 255, 0.07);
+            /* Tono azul oscuro idéntico al fondo de Mantenimiento.jpg */
+            --bg-color: #121622;
             --accent-red: #BE3C3B;
             --accent-red-glow: rgba(190, 60, 59, 0.35);
         }
@@ -26,8 +24,9 @@
             padding: 0;
         }
 
-        body {
-            background-color: var(--bg-outer);
+        html, body {
+            background-color: var(--bg-color);
+            background: linear-gradient(180deg, #101420 0%, #121622 45%, #151a26 100%);
             color: #ffffff;
             font-family: 'Inter', sans-serif;
             min-height: 100vh;
@@ -36,38 +35,23 @@
             justify-content: center;
             align-items: center;
             padding: 24px 16px;
-            position: relative;
             overflow-x: hidden;
         }
 
-        /* Ambient glow aligned with illustration lights */
-        .glow-sphere {
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(190, 60, 59, 0.08) 0%, rgba(8, 11, 17, 0) 70%);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 0;
-            pointer-events: none;
-        }
-
         .maintenance-container {
-            max-width: 660px;
+            max-width: 720px;
             width: 100%;
-            background: linear-gradient(180deg, var(--card-top) 0%, #131826 40%, var(--card-bottom) 100%);
-            border: 1px solid var(--border);
-            border-radius: 28px;
-            padding: 38px 28px 26px 28px;
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            background: transparent;
+            border: none;
+            box-shadow: none;
             text-align: center;
-            position: relative;
-            z-index: 1;
+            padding: 10px 0;
         }
 
         .logo {
-            height: 52px;
+            height: 54px;
+            max-width: 90%;
+            object-fit: contain;
             filter: drop-shadow(0 0 16px var(--accent-red-glow));
             margin-bottom: 22px;
             transition: transform 0.3s ease;
@@ -81,16 +65,17 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(190, 60, 59, 0.14);
-            border: 1px solid rgba(190, 60, 59, 0.35);
+            background: rgba(190, 60, 59, 0.16);
+            border: 1px solid rgba(190, 60, 59, 0.4);
             color: #f87171;
             padding: 7px 20px;
             border-radius: 30px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.8px;
             margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
 
         .pulse-dot {
@@ -110,26 +95,26 @@
 
         .image-wrapper {
             width: 100%;
-            border-radius: 18px;
-            overflow: hidden;
-            background: #111520;
-            margin-bottom: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            margin-bottom: 22px;
         }
 
         .maintenance-img {
             width: 100%;
+            max-width: 660px;
             height: auto;
             display: block;
-            object-fit: cover;
+            margin: 0 auto;
+            border-radius: 12px;
         }
 
         .footer-note {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             color: #64748b;
-            letter-spacing: 0.2px;
-            margin-top: 6px;
+            letter-spacing: 0.3px;
+            margin-top: 4px;
         }
 
         .admin-link {
@@ -143,29 +128,31 @@
             color: rgba(255, 255, 255, 0.6);
         }
 
+        /* ── Responsividad total para móviles y pantallas pequeñas ── */
         @media (max-width: 576px) {
-            .maintenance-container {
-                padding: 28px 18px 20px 18px;
-                border-radius: 22px;
+            html, body {
+                padding: 20px 12px;
             }
             .logo {
-                height: 44px;
-                margin-bottom: 18px;
-            }
-            .title {
-                font-size: 1.35rem;
+                height: 42px;
                 margin-bottom: 16px;
             }
             .badge-status {
                 font-size: 0.7rem;
-                padding: 4px 12px;
+                padding: 5px 14px;
+                margin-bottom: 16px;
+                letter-spacing: 0.5px;
+            }
+            .image-wrapper {
+                margin-bottom: 16px;
+            }
+            .footer-note {
+                font-size: 0.72rem;
             }
         }
     </style>
 </head>
 <body>
-
-<div class="glow-sphere"></div>
 
 <div class="maintenance-container">
     {{-- Logo Oficial --}}
@@ -179,9 +166,9 @@
         </div>
     </div>
 
-    {{-- Ilustración 3D de servidores y repuestos --}}
+    {{-- Ilustración 3D integrada sin marcos --}}
     <div class="image-wrapper">
-        <img src="{{ asset('images/Mantenimiento.jpg') }}" alt="Plataforma en Mantenimiento RepuestoFijo" class="maintenance-img">
+        <img src="{{ asset('images/Mantenimiento.jpg') }}" alt="Estamos en Mantenimiento - RepuestoFijo" class="maintenance-img">
     </div>
 
     {{-- Footer con lock discreto para admin --}}
