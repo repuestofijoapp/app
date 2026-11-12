@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Estamos en mantenimiento | RepuestoFijo</title>
     <link rel="icon" href="{{ asset('favicon.png') }}" type="image/png">
     <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
@@ -12,7 +12,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            /* Tono azul oscuro idéntico al fondo de Mantenimiento.jpg */
             --bg-color: #121622;
             --accent-red: #BE3C3B;
             --accent-red-glow: rgba(190, 60, 59, 0.35);
@@ -25,40 +24,45 @@
         }
 
         html, body {
+            height: 100vh;
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden !important;
             background-color: var(--bg-color);
             background: linear-gradient(180deg, #101420 0%, #121622 45%, #151a26 100%);
             color: #ffffff;
             font-family: 'Inter', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 24px 16px;
-            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
         }
 
-        .maintenance-container {
-            max-width: 720px;
+        .maintenance-wrapper {
+            height: 100vh;
+            height: 100dvh;
             width: 100%;
-            background: transparent;
-            border: none;
-            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(10px, 2vh, 24px) 16px;
             text-align: center;
-            padding: 10px 0;
+        }
+
+        .header-section {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .logo {
-            height: 54px;
-            max-width: 90%;
+            height: clamp(32px, 5.5vh, 50px);
+            max-width: 85vw;
+            width: auto;
             object-fit: contain;
             filter: drop-shadow(0 0 16px var(--accent-red-glow));
-            margin-bottom: 22px;
+            margin-bottom: clamp(8px, 1.4vh, 16px);
             transition: transform 0.3s ease;
-        }
-
-        .logo:hover {
-            transform: scale(1.02);
         }
 
         .badge-status {
@@ -68,22 +72,21 @@
             background: rgba(190, 60, 59, 0.16);
             border: 1px solid rgba(190, 60, 59, 0.4);
             color: #f87171;
-            padding: 7px 20px;
+            padding: clamp(4px, 0.8vh, 7px) clamp(12px, 2vw, 20px);
             border-radius: 30px;
-            font-size: 0.8rem;
+            font-size: clamp(0.68rem, 1.4vh, 0.82rem);
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 22px;
+            letter-spacing: 0.6px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
 
         .pulse-dot {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             background-color: #ef4444;
             border-radius: 50%;
-            box-shadow: 0 0 10px #ef4444;
+            box-shadow: 0 0 8px #ef4444;
             animation: pulse 1.8s infinite;
         }
 
@@ -93,28 +96,34 @@
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
 
-        .image-wrapper {
+        /* ── Imagen central auto-escalable sin scroll ── */
+        .image-container {
+            flex: 1 1 auto;
+            min-height: 0;
             width: 100%;
-            background: transparent;
-            border: none;
-            box-shadow: none;
-            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(4px, 1vh, 12px) 0;
         }
 
         .maintenance-img {
-            width: 100%;
-            max-width: 660px;
+            max-height: 100%;
+            max-width: min(680px, 92vw);
+            width: auto;
             height: auto;
+            object-fit: contain;
             display: block;
-            margin: 0 auto;
             border-radius: 12px;
+            filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.35));
         }
 
-        .footer-note {
-            font-size: 0.8rem;
+        .footer-section {
+            flex-shrink: 0;
+            font-size: clamp(0.7rem, 1.3vh, 0.8rem);
             color: #64748b;
             letter-spacing: 0.3px;
-            margin-top: 4px;
+            padding-top: 4px;
         }
 
         .admin-link {
@@ -127,57 +136,34 @@
         .admin-link:hover {
             color: rgba(255, 255, 255, 0.6);
         }
-
-        /* ── Responsividad total para móviles y pantallas pequeñas ── */
-        @media (max-width: 576px) {
-            html, body {
-                padding: 20px 12px;
-            }
-            .logo {
-                height: 42px;
-                margin-bottom: 16px;
-            }
-            .badge-status {
-                font-size: 0.7rem;
-                padding: 5px 14px;
-                margin-bottom: 16px;
-                letter-spacing: 0.5px;
-            }
-            .image-wrapper {
-                margin-bottom: 16px;
-            }
-            .footer-note {
-                font-size: 0.72rem;
-            }
-        }
     </style>
 </head>
 <body>
 
-<div class="maintenance-container">
-    {{-- Logo Oficial --}}
-    <img src="{{ asset('images/logo.png') }}" alt="RepuestoFijo Logo" class="logo">
-
-    {{-- Badge de Estado --}}
-    <div>
-        <div class="badge-status">
-            <span class="pulse-dot"></span>
-            Estamos en mantenimiento
+<div class="maintenance-wrapper">
+    {{-- Cabecera: Logo + Badge --}}
+    <div class="header-section">
+        <img src="{{ asset('images/logo.png') }}" alt="RepuestoFijo Logo" class="logo">
+        <div>
+            <div class="badge-status">
+                <span class="pulse-dot"></span>
+                Estamos en mantenimiento
+            </div>
         </div>
     </div>
 
-    {{-- Ilustración 3D integrada sin marcos --}}
-    <div class="image-wrapper">
+    {{-- Centro: Ilustración que se auto-ajusta a la altura restante --}}
+    <div class="image-container">
         <img src="{{ asset('images/Mantenimiento.jpg') }}" alt="Estamos en Mantenimiento - RepuestoFijo" class="maintenance-img">
     </div>
 
-    {{-- Footer con lock discreto para admin --}}
-    <p class="footer-note">
+    {{-- Pie: Footer con candado discreto para admin --}}
+    <div class="footer-section">
         RepuestoFijo &copy; {{ date('Y') }} · Repuestos Automotrices al Toque.
         <a href="{{ route('login') }}" class="admin-link" title="Acceso Administrativo">
             <i class="fas fa-lock" style="font-size:0.7rem;"></i>
         </a>
-    </p>
+    </div>
 </div>
 
 </body>
