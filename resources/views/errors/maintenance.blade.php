@@ -81,16 +81,16 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(190, 60, 59, 0.12);
-            border: 1px solid rgba(190, 60, 59, 0.32);
+            background: rgba(190, 60, 59, 0.14);
+            border: 1px solid rgba(190, 60, 59, 0.35);
             color: #f87171;
-            padding: 5px 16px;
+            padding: 7px 20px;
             border-radius: 30px;
-            font-size: 0.75rem;
+            font-size: 0.82rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            margin-bottom: 14px;
+            margin-bottom: 22px;
         }
 
         .pulse-dot {
@@ -108,21 +108,12 @@
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
 
-        .title {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.55rem;
-            font-weight: 800;
-            letter-spacing: -0.3px;
-            color: #ffffff;
-            margin-bottom: 20px;
-        }
-
         .image-wrapper {
             width: 100%;
             border-radius: 18px;
             overflow: hidden;
             background: #111520;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.04);
         }
@@ -134,33 +125,11 @@
             object-fit: cover;
         }
 
-        .whatsapp-contact {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(37, 211, 102, 0.1);
-            border: 1px solid rgba(37, 211, 102, 0.25);
-            color: #4ade80;
-            text-decoration: none;
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 18px;
-            transition: all 0.2s;
-        }
-
-        .whatsapp-contact:hover {
-            background: rgba(37, 211, 102, 0.18);
-            border-color: rgba(37, 211, 102, 0.4);
-            color: #86efac;
-            transform: translateY(-1px);
-        }
-
         .footer-note {
             font-size: 0.78rem;
             color: #64748b;
             letter-spacing: 0.2px;
+            margin-top: 6px;
         }
 
         .admin-link {
@@ -206,24 +175,13 @@
     <div>
         <div class="badge-status">
             <span class="pulse-dot"></span>
-            MODO MANTENIMIENTO PROGRAMADO
+            Estamos en mantenimiento
         </div>
     </div>
-
-    {{-- Título --}}
-    <h1 class="title">Estamos en mantenimiento</h1>
 
     {{-- Ilustración 3D de servidores y repuestos --}}
     <div class="image-wrapper">
         <img src="{{ asset('images/Mantenimiento.jpg') }}" alt="Plataforma en Mantenimiento RepuestoFijo" class="maintenance-img">
-    </div>
-
-    {{-- Canal de Emergencia WhatsApp --}}
-    <div>
-        <a href="https://wa.me/51983064166?text=Hola%20RepuestoFijo,%20necesito%20asistencia%20urgente%20sobre%20un%20pedido" target="_blank" class="whatsapp-contact">
-            <i class="fab fa-whatsapp"></i>
-            Atención urgente por WhatsApp
-        </a>
     </div>
 
     {{-- Footer con lock discreto para admin --}}
