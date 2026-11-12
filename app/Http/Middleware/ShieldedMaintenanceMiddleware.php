@@ -71,3 +71,4 @@ class ShieldedMaintenanceMiddleware
         ], 503)->header('Retry-After', '3600');
     }
 }
+
