@@ -42,10 +42,21 @@
             width: 100%;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            padding: clamp(10px, 2vh, 24px) 16px;
+            padding: 12px 16px;
             text-align: center;
+        }
+
+        /* Grupo compacto unificado: logo + badge + imagen + footer juntos */
+        .content-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: min(720px, 94vw);
+            max-height: calc(100dvh - 30px);
+            width: 100%;
         }
 
         .header-section {
@@ -53,16 +64,21 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            margin-bottom: 12px;
         }
 
         .logo {
-            height: clamp(32px, 5.5vh, 50px);
+            height: clamp(34px, 4.6vh, 48px);
             max-width: 85vw;
             width: auto;
             object-fit: contain;
             filter: drop-shadow(0 0 16px var(--accent-red-glow));
-            margin-bottom: clamp(8px, 1.4vh, 16px);
+            margin-bottom: 10px;
             transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
         }
 
         .badge-status {
@@ -72,9 +88,9 @@
             background: rgba(190, 60, 59, 0.16);
             border: 1px solid rgba(190, 60, 59, 0.4);
             color: #f87171;
-            padding: clamp(4px, 0.8vh, 7px) clamp(12px, 2vw, 20px);
+            padding: 5px 18px;
             border-radius: 30px;
-            font-size: clamp(0.68rem, 1.4vh, 0.82rem);
+            font-size: clamp(0.7rem, 1.3vh, 0.78rem);
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -96,20 +112,19 @@
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
 
-        /* ── Imagen central auto-escalable sin scroll ── */
+        /* ── Imagen central directamente pegada al badge ── */
         .image-container {
-            flex: 1 1 auto;
+            flex-shrink: 1;
             min-height: 0;
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: clamp(4px, 1vh, 12px) 0;
         }
 
         .maintenance-img {
-            max-height: 100%;
-            max-width: min(680px, 92vw);
+            max-height: calc(100dvh - 150px);
+            max-width: 100%;
             width: auto;
             height: auto;
             object-fit: contain;
@@ -120,10 +135,10 @@
 
         .footer-section {
             flex-shrink: 0;
-            font-size: clamp(0.7rem, 1.3vh, 0.8rem);
+            font-size: clamp(0.7rem, 1.2vh, 0.76rem);
             color: #64748b;
             letter-spacing: 0.3px;
-            padding-top: 4px;
+            margin-top: 14px;
         }
 
         .admin-link {
@@ -136,33 +151,50 @@
         .admin-link:hover {
             color: rgba(255, 255, 255, 0.6);
         }
+
+        @media (max-width: 576px) {
+            .header-section {
+                margin-bottom: 8px;
+            }
+            .logo {
+                margin-bottom: 8px;
+            }
+            .maintenance-img {
+                max-height: calc(100dvh - 130px);
+            }
+            .footer-section {
+                margin-top: 10px;
+            }
+        }
     </style>
 </head>
 <body>
 
 <div class="maintenance-wrapper">
-    {{-- Cabecera: Logo + Badge --}}
-    <div class="header-section">
-        <img src="{{ asset('images/logo.png') }}" alt="RepuestoFijo Logo" class="logo">
-        <div>
-            <div class="badge-status">
-                <span class="pulse-dot"></span>
-                Estamos en mantenimiento
+    <div class="content-group">
+        {{-- Cabecera pegada a la imagen: Logo + Badge --}}
+        <div class="header-section">
+            <img src="{{ asset('images/logo.png') }}" alt="RepuestoFijo Logo" class="logo">
+            <div>
+                <div class="badge-status">
+                    <span class="pulse-dot"></span>
+                    Estamos en mantenimiento
+                </div>
             </div>
         </div>
-    </div>
 
-    {{-- Centro: Ilustración que se auto-ajusta a la altura restante --}}
-    <div class="image-container">
-        <img src="{{ asset('images/Mantenimiento.jpg') }}" alt="Estamos en Mantenimiento - RepuestoFijo" class="maintenance-img">
-    </div>
+        {{-- Centro: Ilustración 3D --}}
+        <div class="image-container">
+            <img src="{{ asset('images/Mantenimiento.jpg') }}" alt="Estamos en Mantenimiento - RepuestoFijo" class="maintenance-img">
+        </div>
 
-    {{-- Pie: Footer con candado discreto para admin --}}
-    <div class="footer-section">
-        RepuestoFijo &copy; {{ date('Y') }} · Repuestos Automotrices al Toque.
-        <a href="{{ route('login') }}" class="admin-link" title="Acceso Administrativo">
-            <i class="fas fa-lock" style="font-size:0.7rem;"></i>
-        </a>
+        {{-- Pie pegado abajo de la imagen --}}
+        <div class="footer-section">
+            RepuestoFijo &copy; {{ date('Y') }} · Repuestos Automotrices al Toque.
+            <a href="{{ route('login') }}" class="admin-link" title="Acceso Administrativo">
+                <i class="fas fa-lock" style="font-size:0.7rem;"></i>
+            </a>
+        </div>
     </div>
 </div>
 
