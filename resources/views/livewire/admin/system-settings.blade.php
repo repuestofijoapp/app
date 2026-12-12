@@ -98,17 +98,47 @@
                         <i class="fas fa-search text-primary"></i> Módulo de Búsqueda
                     </h5>
 
-                    <div class="d-flex align-items-center justify-content-between p-3 rounded-3"
-                        style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);">
-                        <div>
-                            <h6 class="text-white fw-bold mb-1">Búsqueda por Placa</h6>
-                            <p class="text-white small mb-0">Habilita o deshabilita la búsqueda de modelos de auto por
-                                número de placa en la vista pública.</p>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="d-flex align-items-center justify-content-between p-3 rounded-3"
+                            style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);">
+                            <div>
+                                <h6 class="text-white fw-bold mb-1">Búsqueda por Placa</h6>
+                                <p class="text-white small mb-0">Habilita o deshabilita la búsqueda de modelos de auto por
+                                    número de placa en la vista pública.</p>
+                            </div>
+                            <div class="form-check form-switch fs-4 mb-0 ms-3">
+                                <input class="form-check-input" type="checkbox" role="switch" id="plateSearchSwitch"
+                                    wire:click="togglePlateSearch" {{ $enable_plate_search ? 'checked' : '' }}
+                                    style="cursor: pointer; {{ $enable_plate_search ? 'background-color: var(--accent-red); border-color: var(--accent-red);' : '' }}">
+                            </div>
                         </div>
-                        <div class="form-check form-switch fs-4 mb-0 ms-3">
-                            <input class="form-check-input" type="checkbox" role="switch" id="plateSearchSwitch"
-                                wire:click="togglePlateSearch" {{ $enable_plate_search ? 'checked' : '' }}
-                                style="cursor: pointer; {{ $enable_plate_search ? 'background-color: var(--accent-red); border-color: var(--accent-red);' : '' }}">
+
+                        <div class="d-flex align-items-center justify-content-between p-3 rounded-3"
+                            style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);">
+                            <div>
+                                <h6 class="text-white fw-bold mb-1">Búsqueda por Código OEM</h6>
+                                <p class="text-white small mb-0">Habilita o deshabilita el buscador superior por código OEM
+                                    en la barra de navegación principal.</p>
+                            </div>
+                            <div class="form-check form-switch fs-4 mb-0 ms-3">
+                                <input class="form-check-input" type="checkbox" role="switch" id="oemSearchSwitch"
+                                    wire:click="toggleOemSearch" {{ $enable_oem_search ? 'checked' : '' }}
+                                    style="cursor: pointer; {{ $enable_oem_search ? 'background-color: var(--accent-red); border-color: var(--accent-red);' : '' }}">
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between p-3 rounded-3"
+                            style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);">
+                            <div>
+                                <h6 class="text-white fw-bold mb-1">Selección por Modelo de Auto</h6>
+                                <p class="text-white small mb-0">Habilita o deshabilita el selector de Marca, Modelo y Motor.
+                                    Si Placa y Modelo están apagados, el banner ocupa todo el ancho.</p>
+                            </div>
+                            <div class="form-check form-switch fs-4 mb-0 ms-3">
+                                <input class="form-check-input" type="checkbox" role="switch" id="vehicleSearchSwitch"
+                                    wire:click="toggleVehicleSearch" {{ $enable_vehicle_search ? 'checked' : '' }}
+                                    style="cursor: pointer; {{ $enable_vehicle_search ? 'background-color: var(--accent-red); border-color: var(--accent-red);' : '' }}">
+                            </div>
                         </div>
                     </div>
                 </div>

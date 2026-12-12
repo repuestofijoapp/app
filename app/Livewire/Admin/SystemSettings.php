@@ -20,8 +20,10 @@ class SystemSettings extends Component
     public string $maintenance_message = '';
     public string $maintenance_estimated_end = '';
 
-    // ── Módulo búsqueda por placa ──────────────────────────────────────────
+    // ── Módulo búsqueda por placa / OEM / modelo ──────────────────────────
     public $enable_plate_search = true;
+    public $enable_oem_search = true;
+    public $enable_vehicle_search = true;
 
     // ── Módulo marcas de vehículos para venta ─────────────────────────────
     public array $disabled_makes = [];
@@ -55,7 +57,9 @@ class SystemSettings extends Component
         $this->maintenance_message       = SystemSetting::get('maintenance_message', 'RepuestoFijo se encuentra en una breve pausa programada por optimización de servidores y seguridad. Estaremos de vuelta muy pronto.') ?? '';
         $this->maintenance_estimated_end = SystemSetting::get('maintenance_estimated_end', '') ?? '';
 
-        $this->enable_plate_search = SystemSetting::getBool('enable_plate_search', true);
+        $this->enable_plate_search   = SystemSetting::getBool('enable_plate_search', true);
+        $this->enable_oem_search     = SystemSetting::getBool('enable_oem_search', true);
+        $this->enable_vehicle_search = SystemSetting::getBool('enable_vehicle_search', true);
         $this->disabled_makes      = SystemSetting::getDisabledMakes();
         $this->loadAvailableMakes();
         $this->loadSlides();
@@ -132,12 +136,36 @@ class SystemSettings extends Component
         $this->slides = BannerSlide::orderBy('sort_order')->get()->toArray();
     }
 
-    // ── Placa ──────────────────────────────────────────────────────────────
+    // ── Placa / OEM / Modelo ───────────────────────────────────────────────
     public function togglePlateSearch()
     {
         $this->enable_plate_search = !$this->enable_plate_search;
         SystemSetting::setBool('enable_plate_search', $this->enable_plate_search);
         session()->flash('success', 'Configuración de búsqueda por placa actualizada.');
+    }
+
+    public function toggleOemSearch()
+    {
+        $this->enable_oem_search = !$this->enable_oem_search;
+        SystemSetting::setBool('enable_oem_search', $this->enable_oem_search);
+        $this->dispatch('notify', [
+            'type' => 'success',
+            'message' => $this->enable_oem_search
+                ? 'Búsqueda por código OEM habilitada.'
+                : 'Búsqueda por código OEM ocultada en la vista pública.'
+        ]);
+    }
+
+    public function toggleVehicleSearch()
+    {
+        $this->enable_vehicle_search = !$this->enable_vehicle_search;
+        SystemSetting::setBool('enable_vehicle_search', $this->enable_vehicle_search);
+        $this->dispatch('notify', [
+            'type' => 'success',
+            'message' => $this->enable_vehicle_search
+                ? 'Selección por modelo de auto habilitada.'
+                : 'Selección por modelo de auto ocultada en la vista pública.'
+        ]);
     }
 
     public function toggleMaintenanceMode()

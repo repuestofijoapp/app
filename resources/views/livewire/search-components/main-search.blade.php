@@ -161,6 +161,7 @@
             </div>
 
             {{-- Search OEM Field (Header) --}}
+            @if(\App\Models\SystemSetting::getBool('enable_oem_search', true))
             <div class="input-group overflow-hidden shadow-sm w-100 @if($viewState === 'repair_summary') d-none @else d-flex @endif"
                 style="max-width: 600px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);">
                 <input type="text" class="form-control form-control-custom border-0"
@@ -198,6 +199,7 @@
                     <span>BUSCAR</span>
                 </button>
             </div>
+            @endif
 
             <div class="d-flex align-items-center gap-3">
                 {{-- User Session & Cart Grouped --}}
@@ -249,12 +251,18 @@
 
             {{-- SEARCH + BANNER --}}
             @if(!$showLeadForm && in_array($viewState, ['default', 'categories', 'product_list', 'initial', '', null]))
+                @php
+                    $showPlateSearch = \App\Models\SystemSetting::getBool('enable_plate_search', true);
+                    $showVehicleSearch = \App\Models\SystemSetting::getBool('enable_vehicle_search', true);
+                    $showLeftSearchPanel = $showPlateSearch || $showVehicleSearch;
+                @endphp
                 <div class="row g-4">
                     {{-- LEFT: PLATE SEARCH & FILTERS --}}
+                    @if($showLeftSearchPanel)
                     <div class="col-lg-4 mb-4 mb-lg-0">
                         <div class="card card-custom h-100 p-4 shadow-sm border-0"
                             style="background-color: #132530; overflow: visible;">
-                            @if(\App\Models\SystemSetting::getBool('enable_plate_search', true))
+                            @if($showPlateSearch)
                                 <span class="badge px-3 py-1 rounded-pill"
                                     style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#fff; font-size:0.72rem;">
                                     ⭐ Acceso Pro — por tiempo limitado
@@ -277,8 +285,9 @@
                                 </div>
                             @endif
 
+                            @if($showVehicleSearch)
                             <h6
-                                class="fw-medium mb-3 text-white {{ \App\Models\SystemSetting::getBool('enable_plate_search', true) ? 'mt-2' : '' }} d-flex align-items-center justify-content-between">
+                                class="fw-medium mb-3 text-white {{ $showPlateSearch ? 'mt-2' : '' }} d-flex align-items-center justify-content-between">
                                 Seleccione su modelo de auto
                                 <i class="fas fa-sync-alt text-white ms-2 cursor-pointer btn-reload-manual"
                                     wire:click="clearManualSearch" title="Limpiar búsqueda"></i>
@@ -447,11 +456,13 @@
                             <button class="btn btn-danger w-100 py-2 shadow-sm fw-medium" wire:click="performManualSearch">
                                 BUSCAR
                             </button>
+                            @endif
                         </div>
                     </div>
+                    @endif
 
                     {{-- RIGHT: BANNER SLIDER (dinámico) --}}
-                    <div class="col-lg-8">
+                    <div class="{{ $showLeftSearchPanel ? 'col-lg-8' : 'col-12' }}">
                         @php $bannerSlides = \App\Models\BannerSlide::getActive(); @endphp
 
                         @if($bannerSlides->isEmpty())
@@ -475,6 +486,21 @@
                         @else
                             {{-- Slider de banners --}}
                             <style>
+                                @if(!$showLeftSearchPanel)
+                                    .banner-slider-container,
+                                    .banner-inner-container,
+                                    .banner-item-container {
+                                        height: auto !important;
+                                        min-height: auto !important;
+                                    }
+
+                                    .banner-img-responsive {
+                                        height: auto !important;
+                                        max-height: 480px;
+                                        object-fit: cover !important;
+                                    }
+                                @endif
+
                                 @media (max-width: 991.98px) {
 
                                     .banner-slider-container,
@@ -486,6 +512,7 @@
 
                                     .banner-img-responsive {
                                         height: auto !important;
+                                        max-height: none;
                                         object-fit: contain !important;
                                     }
                                 }
