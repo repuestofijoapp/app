@@ -1441,6 +1441,30 @@
             }
         }
     </style>
+
+    @if(app()->environment('production') && !request()->is('Ayoro-sape-*', 'login*') && !(auth()->check() && auth()->user()->canAccessDashboard()))
+        <!-- Analytics diferidos (GA4 + Microsoft Clarity) — solo producción y clientes públicos -->
+        <script>
+            window.addEventListener('load', function () {
+                // Google Analytics 4
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-R8SRZ74EPW';
+                document.head.appendChild(s);
+                window.dataLayer = window.dataLayer || [];
+                function gtag() { dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'G-R8SRZ74EPW');
+
+                // Microsoft Clarity (mismo proyecto que repuestofijo.com para embudo continuo)
+                (function (c, l, a, r, i, t, y) {
+                    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+                    t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+                    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+                })(window, document, 'clarity', 'script', 'w0ymql6yu9');
+            });
+        </script>
+    @endif
 </body>
 
 </html>
