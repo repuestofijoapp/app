@@ -351,8 +351,11 @@ class MainSearch extends Component
 
                 if ($hasPrice) {
                     // Direct confirmation: product has a pre-set price in Dashboard.
-                    // No ZettaBot, no markup — we add 18% IGV only.
-                    $unitPriceWithTax = round(floatval($product['price']) * 1.18, 2);
+                    // No ZettaBot, no markup — add 18% IGV only if price does not already include IGV.
+                    $unitPriceWithTax = \App\Models\Product::clientPrice(
+                        floatval($product['price']),
+                        (bool) ($product['price_includes_igv'] ?? false)
+                    );
                     $oem = $product['supplier_code'] ?? 'N/A';
                     $finalQty = ($override && isset($override['qty']) && $override['qty'] > 0)
                         ? min((int)$override['qty'], $qty)
@@ -2639,7 +2642,10 @@ class MainSearch extends Component
                     $hasPrice = isset($data['product']['price']) && floatval($data['product']['price']) > 0;
 
                     if ($hasPrice && !$requiresZbot) {
-                        $precioUnitWithMarkup = round(floatval($data['product']['price']) * 1.18, 2);
+                        $precioUnitWithMarkup = \App\Models\Product::clientPrice(
+                            floatval($data['product']['price']),
+                            (bool) ($data['product']['price_includes_igv'] ?? false)
+                        );
                     } else {
                         if ($precioUnit <= 0) {
                             $precioUnit = $data['product']['price'] ?? 0;
@@ -3135,7 +3141,10 @@ class MainSearch extends Component
             $hasPrice = isset($data['product']['price']) && floatval($data['product']['price']) > 0;
 
             if ($hasPrice && !$requiresZbot) {
-                $precioUnitWithMarkup = round(floatval($data['product']['price']) * 1.18, 2);
+                $precioUnitWithMarkup = \App\Models\Product::clientPrice(
+                    floatval($data['product']['price']),
+                    (bool) ($data['product']['price_includes_igv'] ?? false)
+                );
             } else {
                 if ($precioUnit <= 0) {
                     $precioUnit = $data['product']['price'] ?? 0;
@@ -3256,7 +3265,10 @@ class MainSearch extends Component
                     $hasPrice = isset($data['product']['price']) && floatval($data['product']['price']) > 0;
 
                     if ($hasPrice && !$requiresZbot) {
-                        $precioUnitWithMarkup = round(floatval($data['product']['price']) * 1.18, 2);
+                        $precioUnitWithMarkup = \App\Models\Product::clientPrice(
+                            floatval($data['product']['price']),
+                            (bool) ($data['product']['price_includes_igv'] ?? false)
+                        );
                     } else {
                         if ($precioUnit <= 0) {
                             $precioUnit = $data['product']['price'] ?? 0;

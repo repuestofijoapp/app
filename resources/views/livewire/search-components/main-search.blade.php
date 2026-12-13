@@ -1756,7 +1756,9 @@
                                                                 $rawPrice = floatval($item['product']['price'] ?? 0);
                                                                 // Show price if the product has one set in Dashboard — regardless of provider's requires_zbot
                                                                 $showPrice = $rawPrice > 0;
-                                                                $clientPrice = $showPrice ? round($rawPrice * 1.18, 2) : null;
+                                                                $clientPrice = $showPrice
+                                                                    ? \App\Models\Product::clientPrice($rawPrice, (bool) ($item['product']['price_includes_igv'] ?? false))
+                                                                    : null;
                                                             @endphp
                                                             @if($showPrice)
                                                                 <span
@@ -1828,7 +1830,9 @@
                                                 $rawPrice = floatval($item['product']['price'] ?? 0);
                                                 // Show price if the product has one set in Dashboard — regardless of provider's requires_zbot
                                                 $showPrice = $rawPrice > 0;
-                                                $clientPrice = $showPrice ? round($rawPrice * 1.18, 2) : null;
+                                                $clientPrice = $showPrice
+                                                    ? \App\Models\Product::clientPrice($rawPrice, (bool) ($item['product']['price_includes_igv'] ?? false))
+                                                    : null;
                                             @endphp
                                             @if($showPrice)
                                                 <span
@@ -3185,21 +3189,31 @@
                                     </div>
                                 @endif
                             @else
-                                {{-- Bloque genérico para ANILLOS / METALES --}}
-                                @foreach([
+                                {{-- Bloque genérico para ANILLOS / METALES / LUBRICANTES --}}
+                                @php
+                                    $knownLabels = [
                                         'raw' => 'Medidas (raw)',
                                         'radial' => 'Ancho radial (a1)',
                                         'shape' => 'Forma',
                                         'ancho' => 'Ancho',
                                         'other' => 'Notas',
-                                    ] as $key => $label)
-                                    @if(!empty($specs[$key]))
+                                        'viscosidad' => 'Viscosidad',
+                                        'base' => 'Base',
+                                        'normas' => 'Normas / Aprobaciones',
+                                        'aplicaciones' => 'Aplicaciones',
+                                        'no_apto_para' => 'No apto para',
+                                        'litros' => 'Contenido (Litros)',
+                                        'unidades_por_caja' => 'Unidades por caja',
+                                    ];
+                                @endphp
+                                @foreach($specs as $key => $val)
+                                    @if(!empty($val))
                                         <div class="col-12 col-md-6 mt-2">
                                             <div class="small text-muted mb-0" style="color:#94a3b8 !important; font-size:0.7rem;">
-                                                {{ $label }}
+                                                {{ $knownLabels[$key] ?? ucfirst(str_replace('_', ' ', $key)) }}
                                             </div>
                                             <div class="fw-bold" style="color:#f8fafc; word-break: break-word;">
-                                                {{ is_array($specs[$key]) ? implode(' / ', $specs[$key]) : $specs[$key] }}
+                                                {{ is_array($val) ? implode(' / ', $val) : $val }}
                                             </div>
                                         </div>
                                     @endif
@@ -3210,6 +3224,19 @@
                             <p class="text-muted small mb-0" style="color:#64748b !important;">Specs técnicos no disponibles
                                 para este producto.</p>
                         @endif
+
+                        @if(!empty($p->ficha_url))
+                            <div class="mt-3">
+                                <a href="{{ $p->ficha_url }}" target="_blank" rel="noopener"
+                                    class="btn btn-sm btn-outline-info d-inline-flex align-items-center gap-2 rounded-pill px-3 py-1">
+                                    <i class="fas fa-file-pdf"></i> Ficha técnica (ROWE)
+                                </a>
+                            </div>
+                        @endif
+
+                        <p class="mt-3 mb-0 small" style="color: #94a3b8; font-size: 0.75rem;">
+                            <i class="fas fa-info-circle me-1"></i> Las ilustraciones y etiquetas pueden diferir del producto.
+                        </p>
                     </div>
 
                     {{-- Compatibilidad --}}

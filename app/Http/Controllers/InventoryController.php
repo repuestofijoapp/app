@@ -42,10 +42,12 @@ class InventoryController extends Controller
                               ->first();
 
             if ($product) {
-                $product->update([
-                    'price' => $price,
-                    'is_active' => $stock > 0,
-                ]);
+                $updateData = ['price' => $price];
+                // Solo aplica bloqueo de activación por ficha técnica a Lubricantes/Kanazawa
+                if (!$product->isLubricantOrKanazawa() || $product->datasheet_verified) {
+                    $updateData['is_active'] = $stock > 0;
+                }
+                $product->update($updateData);
                 $updatedCount++;
             } else {
                 $notFoundCount++;

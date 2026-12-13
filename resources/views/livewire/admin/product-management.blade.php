@@ -939,6 +939,36 @@
                             <label class="form-label small fw-bold text-light-emphasis">Notas / Material</label>
                             <input type="text" wire:model="notes" class="form-input" placeholder="METAL, 100% GRAFITO...">
                         </div>
+
+                        {{-- Campos para Lubricantes / Generales: Costo, Peso, Ficha URL, Estado --}}
+                        <div class="col-md-4">
+                            <label class="form-label">Costo c/IGV (S/)</label>
+                            <input type="number" step="0.01" min="0" wire:model="cost_price" class="form-input" placeholder="0.00">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Peso (kg)</label>
+                            <input type="number" step="0.001" min="0" wire:model="weight_kg" class="form-input" placeholder="Ej: 3.850">
+                        </div>
+                        <div class="col-md-4 d-flex flex-column justify-content-end gap-2 pb-1">
+                            <label class="d-flex align-items-center gap-2 text-white small" style="cursor:pointer;">
+                                <input type="checkbox" wire:model="price_includes_igv"> Precio ya incluye IGV
+                            </label>
+                            <label class="d-flex align-items-center gap-2 text-white small" style="cursor:pointer;">
+                                <input type="checkbox" wire:model="is_active"> Producto Activo (visible)
+                            </label>
+                            <label class="d-flex align-items-center gap-2 text-white small" style="cursor:pointer;">
+                                <input type="checkbox" wire:model="datasheet_verified"> Ficha técnica verificada
+                            </label>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">URL Ficha Técnica (ROWE)</label>
+                            <input type="url" wire:model="ficha_url" class="form-input" placeholder="https://www.rowe-oil.com/...">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Specs JSON (Lubricantes / Técnico adicional)</label>
+                            <textarea wire:model="specs_json" rows="2" class="form-input" placeholder='{"viscosidad":"5W-30","base":"Sintética","normas":"ACEA C3","litros":4,"unidades_por_caja":4}'></textarea>
+                        </div>
+
                         {{-- Sobremedidas / Variantes con precio y stock --}}
                         <div class="col-12">
                             <div class="section-title">Sobremedidas / Variantes</div>

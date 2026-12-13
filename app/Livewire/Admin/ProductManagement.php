@@ -68,6 +68,12 @@ class ProductManagement extends Component
     public $specs_pin = '';
     public $specs_circlip = false;
     public $price = '';
+    public $price_includes_igv = false;
+    public $cost_price = '';
+    public $weight_kg = '';
+    public $ficha_url = '';
+    public $datasheet_verified = false;
+    public $specs_json = '';
     public $is_active = true;
     public $image;
     public $existing_image = null;
@@ -336,6 +342,12 @@ class ProductManagement extends Component
         $this->specs_circlip = '';
         $this->notes = '';
         $this->price = '';
+        $this->price_includes_igv = false;
+        $this->cost_price = '';
+        $this->weight_kg = '';
+        $this->ficha_url = '';
+        $this->datasheet_verified = false;
+        $this->specs_json = '';
         $this->is_active = true;
         $this->image = null;
         $this->existing_image = null;
@@ -392,6 +404,13 @@ class ProductManagement extends Component
         $this->specs_circlip = !empty($specs['circlip_required']);
         $this->notes = $p->notes;
         $this->price = $p->price;
+        $this->price_includes_igv = (bool) $p->price_includes_igv;
+        $this->cost_price = $p->cost_price ?? '';
+        $this->weight_kg = $p->weight_kg ?? '';
+        $this->ficha_url = $p->ficha_url ?? '';
+        $this->datasheet_verified = (bool) $p->datasheet_verified;
+        $extraSpecsKeys = array_diff_key($specs, array_flip(['raw', 'radial', 'shape', 'bore', 'cylinders', 'length', 'comp_height', 'height', 'pin', 'circlip_required']));
+        $this->specs_json = !empty($extraSpecsKeys) ? json_encode($extraSpecsKeys, JSON_UNESCAPED_UNICODE) : '';
         $this->is_active = $p->is_active;
         $this->existing_image = $p->image_path;
         $this->vehicle_make = $p->vehicle_make ?? '';
@@ -462,6 +481,9 @@ class ProductManagement extends Component
                 'brand' => 'nullable|string|max:100',
                 'oem_code' => 'nullable|string|max:2000',
                 'name' => 'required|string|max:255',
+                'cost_price' => 'nullable|numeric|min:0',
+                'weight_kg' => 'nullable|numeric|min:0',
+                'ficha_url' => 'nullable|url|max:500',
                 'image' => 'nullable|image|max:2048', // 2MB max
             ], [
                 'provider_id.required' => 'El proveedor es obligatorio.',
@@ -547,6 +569,13 @@ class ProductManagement extends Component
         // Remove empty values from specs array so it saves cleanly or becomes null if fully empty
         $specs = array_filter($specs, fn($v) => $v !== null && $v !== '');
 
+        if (!empty(trim((string) $this->specs_json))) {
+            $decodedSpecs = json_decode($this->specs_json, true);
+            if (is_array($decodedSpecs)) {
+                $specs = array_merge($specs, $decodedSpecs);
+            }
+        }
+
         // Determine price, oversize and is_active for backward compatibility on products table
         $legacyPrice = null;
         $legacyOversize = 'STD';
@@ -565,6 +594,8 @@ class ProductManagement extends Component
                 $legacyIsActive = intval($firstEnabled['stock']) > 0;
             }
         }
+
+        $isLubricant = Product::isLubricantCategoryId($this->category_id ? (int) $this->category_id : null);
 
         $data = [
             'provider_id' => $this->provider_id,
@@ -585,7 +616,12 @@ class ProductManagement extends Component
             'specs' => !empty($specs) ? $specs : null,
             'notes' => trim($this->notes) ?: null,
             'price' => $legacyPrice,
-            'is_active' => $legacyIsActive,
+            'price_includes_igv' => (bool) $this->price_includes_igv,
+            'cost_price' => $this->cost_price !== '' ? floatval($this->cost_price) : null,
+            'weight_kg' => $this->weight_kg !== '' ? floatval($this->weight_kg) : null,
+            'ficha_url' => trim((string) $this->ficha_url) ?: null,
+            'datasheet_verified' => (bool) $this->datasheet_verified,
+            'is_active' => $isLubricant ? (bool) $this->is_active : $legacyIsActive,
             'updated_by' => auth()->id(),
         ];
 

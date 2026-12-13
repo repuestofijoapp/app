@@ -29,10 +29,15 @@ class Product extends Model
         'specs',
         'notes',
         'price',
+        'price_includes_igv',
+        'cost_price',
+        'weight_kg',
         'is_active',
         'created_by',
         'updated_by',
         'image_path',
+        'ficha_url',
+        'datasheet_verified',
     ];
 
     protected $casts = [
@@ -44,7 +49,11 @@ class Product extends Model
         'specs' => 'array',
         'fuel_types' => 'array',
         'price' => 'decimal:2',
+        'price_includes_igv' => 'boolean',
+        'cost_price' => 'decimal:2',
+        'weight_kg' => 'decimal:3',
         'is_active' => 'boolean',
+        'datasheet_verified' => 'boolean',
     ];
 
     // Relationships
@@ -76,6 +85,45 @@ class Product extends Model
     public function updatedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    /**
+     * Determine if a category ID belongs to "Lubricantes y Fluidos" (parent or child).
+     */
+    public static function isLubricantCategoryId(?int $categoryId): bool
+    {
+        if (!$categoryId) {
+            return false;
+        }
+
+        $category = Category::with('parent')->find($categoryId);
+        if (!$category) {
+            return false;
+        }
+
+        return $category->slug === 'lubricantes-y-fluidos'
+            || ($category->parent && $category->parent->slug === 'lubricantes-y-fluidos');
+    }
+
+    /**
+     * Calculate final client-facing price with IGV, avoiding double-taxation
+     * when the stored price already includes IGV.
+     */
+    public static function clientPrice(float $rawPrice, bool $includesIgv = false): float
+    {
+        return $includesIgv ? round($rawPrice, 2) : round($rawPrice * 1.18, 2);
+    }
+
+    /**
+     * Determine if this product is subject to lubricant draft/datasheet rules.
+     */
+    public function isLubricantOrKanazawa(): bool
+    {
+        if (self::isLubricantCategoryId($this->category_id)) {
+            return true;
+        }
+
+        return $this->provider && strcasecmp($this->provider->business_name, 'Kanazawa') === 0;
     }
 
     // Scopes
