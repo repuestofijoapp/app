@@ -9,6 +9,7 @@ use App\Models\BannerSlide;
 use App\Models\FeaturedProduct;
 use App\Models\Product;
 use App\Models\Make;
+use App\Models\Category;
 
 class SystemSettings extends Component
 {
@@ -34,6 +35,11 @@ class SystemSettings extends Component
     // ── Gestión de banners ────────────────────────────────────────────────
     public $slides = [];
 
+    // ── Cuadrícula de Categorías (Banner 2x2 en Home) ─────────────────────
+    public bool $enable_home_category_grid = true;
+    public array $home_category_cards = [];
+    public array $categoryCardImages = [null, null, null, null];
+
     // ── Gestión de Novedades (Featured Products) ──────────────────────────
     public $featuredProducts = [];
     public $productSearchQuery = '';
@@ -57,9 +63,11 @@ class SystemSettings extends Component
         $this->maintenance_message       = SystemSetting::get('maintenance_message', 'RepuestoFijo se encuentra en una breve pausa programada por optimización de servidores y seguridad. Estaremos de vuelta muy pronto.') ?? '';
         $this->maintenance_estimated_end = SystemSetting::get('maintenance_estimated_end', '') ?? '';
 
-        $this->enable_plate_search   = SystemSetting::getBool('enable_plate_search', true);
-        $this->enable_oem_search     = SystemSetting::getBool('enable_oem_search', true);
-        $this->enable_vehicle_search = SystemSetting::getBool('enable_vehicle_search', true);
+        $this->enable_plate_search        = SystemSetting::getBool('enable_plate_search', true);
+        $this->enable_oem_search          = SystemSetting::getBool('enable_oem_search', true);
+        $this->enable_vehicle_search      = SystemSetting::getBool('enable_vehicle_search', true);
+        $this->enable_home_category_grid  = SystemSetting::getBool('enable_home_category_grid', true);
+        $this->home_category_cards        = SystemSetting::getHomeCategoryCards();
         $this->disabled_makes      = SystemSetting::getDisabledMakes();
         $this->loadAvailableMakes();
         $this->loadSlides();
@@ -343,8 +351,53 @@ class SystemSettings extends Component
         $this->loadFeaturedProducts();
     }
 
+    public function toggleHomeCategoryGrid()
+    {
+        $this->enable_home_category_grid = !$this->enable_home_category_grid;
+        SystemSetting::setBool('enable_home_category_grid', $this->enable_home_category_grid);
+        $this->dispatch('notify', [
+            'type' => 'success',
+            'message' => $this->enable_home_category_grid
+                ? 'Cuadrícula de categorías 2x2 habilitada en el Home.'
+                : 'Cuadrícula de categorías 2x2 ocultada del Home.'
+        ]);
+    }
+
+    public function saveHomeCategoryCards()
+    {
+        $this->validate([
+            'home_category_cards.*.title' => 'required|string|max:80',
+            'home_category_cards.*.subtitle' => 'nullable|string|max:160',
+            'home_category_cards.*.category_id' => 'required|exists:categories,id',
+            'home_category_cards.*.enabled' => 'boolean',
+            'categoryCardImages.*' => 'nullable|image|max:3072',
+        ]);
+
+        $cards = $this->home_category_cards;
+        foreach ($cards as $idx => $c) {
+            $cards[$idx]['enabled'] = (bool) ($c['enabled'] ?? true);
+        }
+        foreach ($this->categoryCardImages as $idx => $uploadedFile) {
+            if ($uploadedFile) {
+                $path = $uploadedFile->store('category-banners', 'public');
+                $cards[$idx]['image_path'] = 'storage/' . $path;
+            }
+        }
+
+        SystemSetting::setHomeCategoryCards($cards);
+        $this->home_category_cards = SystemSetting::getHomeCategoryCards();
+        $this->categoryCardImages = [null, null, null, null];
+
+        $this->dispatch('notify', [
+            'type' => 'success',
+            'message' => 'Banner de categorías 2x2 actualizado correctamente.'
+        ]);
+    }
+
     public function render()
     {
-        return view('livewire.admin.system-settings')->layout('layouts.app');
+        return view('livewire.admin.system-settings', [
+            'allCategories' => Category::with('parent')->orderBy('name')->get(),
+        ])->layout('layouts.app');
     }
 }

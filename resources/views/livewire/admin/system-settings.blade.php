@@ -433,6 +433,113 @@
             </div>
         </div>
 
+        {{-- ─── Banner de Categorías (Cuadrícula 2x2) ────────────────────── --}}
+        <div class="col-12">
+            <div class="card border-secondary border-opacity-25 shadow-sm rounded-4"
+                style="background-color: var(--surface);">
+                <div class="card-body p-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                        <div>
+                            <h5 class="fw-bold text-white mb-1 d-flex align-items-center gap-2"
+                                style="font-family: 'Syne', sans-serif;">
+                                <i class="fas fa-th-large" style="color: var(--accent-red);"></i> Banner de Categorías (Cuadrícula 2x2)
+                            </h5>
+                            <p class="text-white opacity-50 small mb-0">
+                                Configura las 4 tarjetas horizontales destacadas debajo del banner principal (título, subtítulo, categoría destino e imagen).
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="small text-white opacity-75">Mostrar en Home</span>
+                            <div class="form-check form-switch fs-4 mb-0">
+                                <input class="form-check-input" type="checkbox" role="switch" id="homeCatGridSwitch"
+                                    wire:click="toggleHomeCategoryGrid" {{ $enable_home_category_grid ? 'checked' : '' }}
+                                    style="cursor: pointer; {{ $enable_home_category_grid ? 'background-color: var(--accent-red); border-color: var(--accent-red);' : '' }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        @foreach($home_category_cards as $idx => $card)
+                            <div class="col-md-6" wire:key="cat-card-cfg-{{ $idx }}">
+                                <div class="p-3 rounded-4 h-100"
+                                    style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="badge bg-danger bg-opacity-25 text-white px-2 py-1" style="font-size:0.72rem;">
+                                                Tarjeta #{{ $idx + 1 }}
+                                            </span>
+                                            <label class="d-flex align-items-center gap-1 small text-white opacity-75 mb-0" style="cursor:pointer; font-size:0.75rem;">
+                                                <input type="checkbox" wire:model="home_category_cards.{{ $idx }}.enabled"
+                                                    class="form-check-input mt-0"
+                                                    style="cursor:pointer;">
+                                                <span>{{ ($card['enabled'] ?? true) ? 'Habilitada' : 'Próximamente' }}</span>
+                                            </label>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2">
+                                            @if(isset($categoryCardImages[$idx]) && $categoryCardImages[$idx])
+                                                <img src="{{ $categoryCardImages[$idx]->temporaryUrl() }}"
+                                                    style="width:48px; height:36px; object-fit:contain; background:#0d1520; border-radius:6px; padding:2px;">
+                                            @elseif(!empty($card['image_path']))
+                                                <img src="{{ asset($card['image_path']) }}"
+                                                    style="width:48px; height:36px; object-fit:contain; background:#0d1520; border-radius:6px; padding:2px;">
+                                            @endif
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-2">
+                                        <div class="col-12">
+                                            <label class="small text-white opacity-75 mb-1 d-block">Título</label>
+                                            <input type="text" wire:model="home_category_cards.{{ $idx }}.title"
+                                                class="form-control form-control-sm border-0 text-white"
+                                                style="background:#1E293B; border-radius:8px;">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="small text-white opacity-75 mb-1 d-block">Subtítulo corto</label>
+                                            <input type="text" wire:model="home_category_cards.{{ $idx }}.subtitle"
+                                                class="form-control form-control-sm border-0 text-white"
+                                                style="background:#1E293B; border-radius:8px;">
+                                        </div>
+                                        <div class="col-md-7">
+                                            <label class="small text-white opacity-75 mb-1 d-block">Categoría destino</label>
+                                            <select wire:model="home_category_cards.{{ $idx }}.category_id"
+                                                class="form-select form-select-sm border-0 text-white"
+                                                style="background:#1E293B; border-radius:8px;">
+                                                @foreach($allCategories as $catOpt)
+                                                    <option value="{{ $catOpt->id }}">
+                                                        {{ $catOpt->parent ? $catOpt->parent->name . ' › ' : '' }}{{ $catOpt->name }} (ID:{{ $catOpt->id }})
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <label class="small text-white opacity-75 mb-1 d-block">Imagen (PNG/WEBP)</label>
+                                            <input type="file" wire:model="categoryCardImages.{{ $idx }}" accept="image/*"
+                                                class="form-control form-control-sm border-0 text-white"
+                                                style="background:#1E293B; border-radius:8px;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div class="text-end mt-4">
+                        <button type="button" wire:click="saveHomeCategoryCards"
+                            class="btn btn-primary px-4 py-2 fw-bold rounded-3"
+                            style="background: var(--accent-red); border: none;"
+                            wire:loading.attr="disabled" wire:target="saveHomeCategoryCards,categoryCardImages">
+                            <span wire:loading.remove wire:target="saveHomeCategoryCards">
+                                <i class="fas fa-save me-2"></i> Guardar Tarjetas de Categorías
+                            </span>
+                            <span wire:loading wire:target="saveHomeCategoryCards">
+                                <i class="fas fa-spinner fa-spin me-2"></i> Guardando...
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         {{-- ─── Novedades / Featured Products ────────────────────────────── --}}
         <div class="col-12">
             <div class="card border-secondary border-opacity-25 shadow-sm rounded-4"

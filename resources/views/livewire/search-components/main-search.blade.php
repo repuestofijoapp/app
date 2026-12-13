@@ -147,7 +147,7 @@
         </div>
     @endif
     <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
         rel="stylesheet">
     {{-- 1. MAIN NAVIGATION HEADER --}}
     <header class="bg-header-custom py-2 border-bottom border-secondary border-opacity-25 shadow"
@@ -697,6 +697,217 @@
                 </div>
             @endif
 
+            {{-- ── TARJETAS DIAGONALES DE CATEGORÍAS DESTACADAS (Debajo del banner) ── --}}
+            @if($viewState === 'initial' && \App\Models\SystemSetting::getBool('enable_home_category_grid', true))
+                @php $homeCategoryCards = \App\Models\SystemSetting::getHomeCategoryCards(); @endphp
+                @if(!empty($homeCategoryCards))
+                    <style>
+                        .rf-cat-strip-wrap {
+                            padding: 6px 26px;
+                            overflow: hidden;
+                        }
+                        .rf-cat-strip {
+                            display: grid;
+                            grid-template-columns: repeat(4, 1fr);
+                            gap: 14px;
+                        }
+                        .rf-cat-card {
+                            height: 360px;
+                            position: relative;
+                            overflow: hidden;
+                            transform: skewX(-8deg);
+                            background: linear-gradient(160deg, #1b2c3b 0%, #0d1620 62%, #080d13 100%);
+                            border: 1px solid rgba(190, 60, 59, 0.45);
+                            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+                            cursor: pointer;
+                            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+                        }
+                        .rf-cat-card:hover {
+                            border-color: rgba(190, 60, 59, 0.9);
+                            box-shadow: 0 18px 38px rgba(190, 60, 59, 0.18), 0 14px 30px rgba(0, 0, 0, 0.35);
+                        }
+                        .rf-cat-card.is-disabled {
+                            background: linear-gradient(160deg, #212429 0%, #121418 65%, #0a0b0e 100%);
+                            border-color: rgba(255, 255, 255, 0.12);
+                            cursor: not-allowed;
+                        }
+                        .rf-cat-card.is-disabled:hover {
+                            border-color: rgba(255, 255, 255, 0.16);
+                            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+                        }
+                        .rf-cat-card-inner {
+                            transform: skewX(8deg);
+                            width: 118%;
+                            margin-left: -9%;
+                            height: 100%;
+                            position: relative;
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: flex-end;
+                        }
+                        .rf-cat-active-dot {
+                            position: absolute;
+                            top: 16px;
+                            right: 14%;
+                            width: 11px;
+                            height: 11px;
+                            border-radius: 50%;
+                            background: #d94342;
+                            box-shadow: 0 0 14px rgba(217, 67, 66, 0.95);
+                            z-index: 3;
+                        }
+                        .rf-cat-img-box {
+                            position: absolute;
+                            inset: 14px 12% 95px 12%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            z-index: 1;
+                        }
+                        .rf-cat-card-img {
+                            max-width: 100%;
+                            max-height: 100%;
+                            object-fit: contain;
+                            transition: transform 0.35s ease;
+                            filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65));
+                        }
+                        .rf-cat-card:hover .rf-cat-card-img {
+                            transform: scale(1.07);
+                        }
+                        .rf-cat-card.is-disabled .rf-cat-card-img {
+                            filter: grayscale(100%) contrast(1.12) brightness(0.84) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.7));
+                            opacity: 0.88;
+                            transform: none !important;
+                        }
+                        .rf-cat-text-overlay {
+                            position: relative;
+                            z-index: 2;
+                            padding: 36px 14% 20px 14%;
+                            background: linear-gradient(to top, rgba(8, 12, 17, 0.98) 28%, rgba(8, 12, 17, 0.75) 68%, transparent 100%);
+                        }
+                        .rf-cat-card.is-disabled .rf-cat-text-overlay {
+                            background: linear-gradient(to top, rgba(10, 11, 14, 0.98) 28%, rgba(10, 11, 14, 0.78) 68%, transparent 100%);
+                        }
+                        .rf-cat-soon-label {
+                            font-family: 'Barlow Condensed', sans-serif;
+                            font-weight: 700;
+                            font-size: 0.92rem;
+                            letter-spacing: 1.4px;
+                            text-transform: uppercase;
+                            color: #d46362;
+                            margin-bottom: 2px;
+                        }
+                        .rf-cat-card-title {
+                            font-family: 'Barlow Condensed', sans-serif;
+                            font-weight: 800;
+                            font-size: clamp(1.7rem, 2.2vw, 2.25rem);
+                            line-height: 0.95;
+                            letter-spacing: 0.4px;
+                            color: #ffffff;
+                            text-transform: uppercase;
+                            margin: 0;
+                        }
+                        .rf-cat-card-sub {
+                            font-family: 'Barlow Condensed', sans-serif;
+                            font-weight: 600;
+                            font-size: 0.88rem;
+                            line-height: 1.25;
+                            letter-spacing: 0.5px;
+                            color: rgba(255, 255, 255, 0.72);
+                            text-transform: uppercase;
+                            margin: 6px 0 0 0;
+                        }
+                        @media (max-width: 991.98px) {
+                            .rf-cat-strip-wrap {
+                                padding: 4px 16px;
+                            }
+                            .rf-cat-strip {
+                                grid-template-columns: repeat(2, 1fr);
+                                gap: 14px;
+                            }
+                            .rf-cat-card {
+                                height: 290px;
+                                transform: skewX(-5deg);
+                            }
+                            .rf-cat-card-inner {
+                                transform: skewX(5deg);
+                                width: 112%;
+                                margin-left: -6%;
+                            }
+                        }
+                        @media (max-width: 575.98px) {
+                            .rf-cat-strip-wrap {
+                                padding: 0;
+                            }
+                            .rf-cat-strip {
+                                grid-template-columns: 1fr;
+                                gap: 12px;
+                            }
+                            .rf-cat-card {
+                                height: 240px;
+                                transform: none;
+                                border-radius: 10px;
+                            }
+                            .rf-cat-card-inner {
+                                transform: none;
+                                width: 100%;
+                                margin-left: 0;
+                            }
+                            .rf-cat-img-box {
+                                inset: 12px 16px 85px 16px;
+                            }
+                            .rf-cat-text-overlay {
+                                padding: 28px 18px 16px 18px;
+                            }
+                            .rf-cat-active-dot {
+                                right: 16px;
+                            }
+                        }
+                    </style>
+
+                    <div class="mt-4 mb-5 rf-cat-strip-wrap">
+                        <div class="rf-cat-strip">
+                            @foreach($homeCategoryCards as $cardIdx => $catCard)
+                                @php $cardEnabled = (bool) ($catCard['enabled'] ?? true); @endphp
+                                <div class="rf-cat-card {{ !$cardEnabled ? 'is-disabled' : '' }}"
+                                    wire:key="home-cat-card-{{ $cardIdx }}"
+                                    @if($cardEnabled)
+                                        wire:click="selectHomeCategory({{ (int) ($catCard['category_id'] ?? 0) }})"
+                                    @endif>
+                                    <div class="rf-cat-card-inner">
+                                        @if($cardEnabled)
+                                            <span class="rf-cat-active-dot"></span>
+                                        @endif
+
+                                        <div class="rf-cat-img-box">
+                                            @if(!empty($catCard['image_path']))
+                                                <img src="{{ asset($catCard['image_path']) }}"
+                                                    alt="{{ $catCard['title'] ?? 'Categoría' }}"
+                                                    class="rf-cat-card-img">
+                                            @endif
+                                        </div>
+
+                                        <div class="rf-cat-text-overlay">
+                                            @if(!$cardEnabled)
+                                                <div class="rf-cat-soon-label">PRÓXIMAMENTE</div>
+                                            @endif
+                                            <h5 class="rf-cat-card-title">
+                                                {{ $catCard['title'] ?? '' }}
+                                            </h5>
+                                            @if($cardEnabled && !empty($catCard['subtitle']))
+                                                <p class="rf-cat-card-sub">
+                                                    {{ $catCard['subtitle'] }}
+                                                </p>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+            @endif
+
             {{-- ── NOVEDADES EN REPUESTOFIJO (Slider de productos destacados) ── --}}
             @if($viewState === 'initial')
                 @php $featuredProductsList = \App\Models\FeaturedProduct::getActive(); @endphp
@@ -1220,6 +1431,23 @@
 
             {{-- 4.3 PRODUCTS LIST --}}
             @if($viewState === 'products_list')
+                @if(!$vehicle && !$selectedEngineObj && $searchType !== 'oem' && $selectedSubcategory)
+                    <div class="d-flex bg-white rounded shadow-sm mb-3 mt-4 align-items-center"
+                        style="padding: 12px 18px; border: 1px solid #E9ECEF;">
+                        <div class="d-flex align-items-center gap-3">
+                            <button type="button" wire:click="resetToHome"
+                                class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                                <i class="fas fa-arrow-left me-1"></i> Inicio
+                            </button>
+                            <h5 class="mb-0 fw-bold text-dark">
+                                {{ $selectedSubcategory->name }}
+                            </h5>
+                        </div>
+                        <div class="ms-auto fw-medium" style="font-size: 13px; color: #BE3C3B;">
+                            {{ $products->total() }} producto(s)
+                        </div>
+                    </div>
+                @endif
                 <div class="py-4">
                     <div class="row g-4">
                         @foreach($products as $product)

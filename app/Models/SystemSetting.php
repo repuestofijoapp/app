@@ -69,6 +69,75 @@ class SystemSetting extends Model
     }
 
     /**
+     * Default 4 category cards for the 2x2 Home grid.
+     */
+    public static function defaultHomeCategoryCards(): array
+    {
+        return [
+            [
+                'title' => 'LUBRICANTES',
+                'subtitle' => 'Aceites de motor, ATF/CVT, caja y fluidos ROWE',
+                'category_id' => 61,
+                'image_path' => 'images/categorias/Aceites_liquidos.png',
+                'enabled' => true,
+            ],
+            [
+                'title' => 'PISTONES DE MOTOR',
+                'subtitle' => 'Pistones estándar y sobremedida para todo motor',
+                'category_id' => 2,
+                'image_path' => 'images/categorias/Motor.png',
+                'enabled' => true,
+            ],
+            [
+                'title' => 'ANILLOS DE PISTÓN',
+                'subtitle' => 'Anillos cromados STD / 025 / 050 de alta duración',
+                'category_id' => 3,
+                'image_path' => 'images/categorias/Kits_reparacion.png',
+                'enabled' => true,
+            ],
+            [
+                'title' => 'METALES DE MOTOR',
+                'subtitle' => 'Biela, bancada, levas, separadores y bocinas',
+                'category_id' => 53,
+                'image_path' => 'images/categorias/Rodamientos.png',
+                'enabled' => true,
+            ],
+        ];
+    }
+
+    public static function getHomeCategoryCards(): array
+    {
+        return Cache::remember('home_category_cards', 3600, function () {
+            $setting = self::where('key', 'home_category_cards')->first();
+            $defaults = self::defaultHomeCategoryCards();
+            if (!$setting || empty($setting->value)) {
+                return $defaults;
+            }
+            $decoded = json_decode($setting->value, true);
+            if (!is_array($decoded) || count($decoded) === 0) {
+                return $defaults;
+            }
+            foreach ($defaults as $idx => $def) {
+                if (!isset($decoded[$idx])) {
+                    $decoded[$idx] = $def;
+                } else {
+                    $decoded[$idx] = array_merge($def, $decoded[$idx]);
+                }
+            }
+            return array_slice($decoded, 0, 4);
+        });
+    }
+
+    public static function setHomeCategoryCards(array $cards): void
+    {
+        self::updateOrCreate(
+            ['key' => 'home_category_cards'],
+            ['value' => json_encode(array_values(array_slice($cards, 0, 4)))]
+        );
+        Cache::forget('home_category_cards');
+    }
+
+    /**
      * Check if a specific make is disabled.
      */
     public static function isMakeDisabled(?string $make): bool

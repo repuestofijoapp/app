@@ -1894,6 +1894,41 @@ class MainSearch extends Component
         $this->savePersistedSearchState();
     }
 
+    /**
+     * Navigate from one of the 4 Home category cards directly to its active products
+     * (including all descendant subcategories when a parent/group is linked).
+     */
+    public function selectHomeCategory($categoryId)
+    {
+        $category = Category::with('children')->find($categoryId);
+        if (!$category) {
+            return;
+        }
+
+        $this->vehicle = null;
+        $this->selectedEngineObj = null;
+        $this->compatibleCategoryIds = [];
+        $this->searchType = null;
+        $this->selectedCategory = $category->parent ?? $category;
+        $this->selectedSubcategory = $category;
+
+        $catIds = collect([$category->id])
+            ->merge($category->getAllChildren()->pluck('id'))
+            ->unique()
+            ->values()
+            ->toArray();
+
+        $this->viewState = 'products_list';
+        $this->searchContext = [
+            'type' => 'category',
+            'category_id' => $category->id,
+            'category_ids' => $catIds,
+        ];
+        $this->resetPage();
+        $this->availableBrands = [];
+        $this->savePersistedSearchState();
+    }
+
     public function selectBrandForProducts($brandName)
     {
         $this->currentBrand = $brandName;
@@ -2786,7 +2821,11 @@ class MainSearch extends Component
         }
 
         if ($this->searchContext['type'] === 'category') {
-            $query->where('category_id', $this->searchContext['category_id']);
+            if (!empty($this->searchContext['category_ids'])) {
+                $query->whereIn('category_id', $this->searchContext['category_ids']);
+            } else {
+                $query->where('category_id', $this->searchContext['category_id']);
+            }
 
             // Re-apply vehicle/engine filters for category search
             if ($this->vehicle) {
