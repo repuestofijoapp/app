@@ -466,22 +466,52 @@
                         @php $bannerSlides = \App\Models\BannerSlide::getActive(); @endphp
 
                         @if($bannerSlides->isEmpty())
-                            {{-- Fallback: cuadro rojo original si no hay slides --}}
-                            <div
-                                class="promo-content d-flex align-items-center h-100 bg-orange p-4 p-md-5 text-white rounded shadow-sm position-relative overflow-hidden">
-                                <div class="z-1">
-                                    <div class="bg-dark bg-opacity-25 d-inline-block p-2 rounded mb-3">
-                                        <i class="fas fa-bullhorn fa-2x"></i>
-                                    </div>
-                                    <h1 class="display-5 display-md-4 fw-medium mb-2">¡Consigue un cupón de S/.50.00</h1>
-                                    <p class="lead mb-4 fw-medium">al suscribirte a nuestra newsletter!</p>
-                                    <button class="btn btn-dark btn-lg fw-medium px-4 px-md-5 py-2 py-md-3 shadow"
-                                        style="border-radius: 3px;">SUSCRÍBETE AHORA</button>
-                                </div>
-                                <div
-                                    class="position-absolute end-0 bottom-0 opacity-25 translate-middle-x mb-5 me-5 d-none d-md-block">
-                                    <i class="fas fa-envelope fa-10x"></i>
-                                </div>
+                            {{-- Fallback: Banner fijo full-width con capa cinematográfica --}}
+                            <style>
+                                .rf-hero-fallback {
+                                    position: relative;
+                                    overflow: hidden;
+                                    background: #0d1822;
+                                    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+                                }
+                                .rf-hero-fallback.is-fullbleed {
+                                    width: 100vw;
+                                    max-width: 100vw;
+                                    margin-left: calc(50% - 50vw);
+                                    margin-top: -14px;
+                                    border-radius: 0 !important;
+                                    border-bottom: 2px solid rgba(190, 60, 59, 0.45);
+                                }
+                                .rf-hero-fallback img {
+                                    width: 100%;
+                                    height: auto;
+                                    display: block;
+                                    object-fit: cover;
+                                    filter: contrast(1.03) saturate(1.04);
+                                    transition: transform 0.8s ease;
+                                }
+                                .rf-hero-fallback:hover img {
+                                    transform: scale(1.015);
+                                }
+                                .rf-hero-overlay {
+                                    position: absolute;
+                                    inset: 0;
+                                    pointer-events: none;
+                                    background:
+                                        linear-gradient(180deg, rgba(10, 18, 26, 0.25) 0%, rgba(10, 18, 26, 0) 26%, rgba(10, 18, 26, 0) 70%, rgba(10, 18, 26, 0.42) 100%),
+                                        radial-gradient(ellipse at center, transparent 58%, rgba(8, 14, 22, 0.32) 100%);
+                                    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.25);
+                                }
+                                @media (min-width: 768px) {
+                                    .rf-hero-fallback.is-fullbleed {
+                                        margin-top: -1rem;
+                                    }
+                                }
+                            </style>
+                            <div class="rf-hero-fallback {{ !$showLeftSearchPanel ? 'is-fullbleed' : 'rounded h-100' }}">
+                                <img src="{{ asset('images/Banner_fijo.jpeg') }}"
+                                    alt="RepuestoFijo — Tú disfruta la ruta, nosotros buscamos el repuesto">
+                                <div class="rf-hero-overlay"></div>
                             </div>
                         @else
                             {{-- Slider de banners --}}
