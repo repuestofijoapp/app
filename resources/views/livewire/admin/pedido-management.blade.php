@@ -459,11 +459,14 @@
                                                 </div>
                                                 @if(auth()->user()->isAdmin())
                                                     @php
-                                                        $costoProv = round($item->precio_unitario / 1.10, 2);
-                                                        $gananciaItem = $item->precio_unitario - $costoProv;
+                                                        $breakdown = $item->financialBreakdown($selectedPedido);
                                                     @endphp
-                                                    <div class="extra-small text-success fw-bold" style="font-size: 0.65rem; margin-top: 2px;">
-                                                        <i class="fas fa-hand-holding-usd me-1"></i>Prov: S/ {{ number_format($costoProv, 2) }} | Ganancia: S/ {{ number_format($gananciaItem * $item->cantidad, 2) }}
+                                                    <div class="extra-small fw-bold {{ $breakdown['cost_known'] ? ($breakdown['gain_unit'] >= 0 ? 'text-success' : 'text-danger') : 'text-warning' }}" style="font-size: 0.65rem; margin-top: 2px;">
+                                                        @if($breakdown['cost_known'])
+                                                            <i class="fas fa-hand-holding-usd me-1"></i>Prov: S/ {{ number_format($breakdown['cost_unit'], 2) }} | Ganancia: S/ {{ number_format($breakdown['gain_unit'] * $item->cantidad, 2) }}
+                                                        @else
+                                                            <i class="fas fa-info-circle me-1"></i>Precio fijo | Costo sin registrar en Productos
+                                                        @endif
                                                     </div>
                                                 @endif
                                             </div>
@@ -497,14 +500,24 @@
                     @php
                         $totalIng = $selectedPedido->subtotal;
                         $totalEg = 0;
+                        $hasDirectItems = false;
+                        $hasMissingCost = false;
                         foreach($selectedPedido->items as $item) {
-                            $costoProv = round($item->precio_unitario / 1.10, 2);
-                            $totalEg += ($costoProv * $item->cantidad);
+                            $breakdown = $item->financialBreakdown($selectedPedido);
+                            $totalEg += ($breakdown['egreso_unit'] * $item->cantidad);
+                            if ($breakdown['mode'] !== 'zbot') {
+                                $hasDirectItems = true;
+                            }
+                            if (!$breakdown['cost_known']) {
+                                $hasMissingCost = true;
+                            }
                         }
                         $netGain = $totalIng - $totalEg;
                     @endphp
                     <div class="p-3 rounded-4 bg-success bg-opacity-10 border border-success border-opacity-20" style="border-radius: 15px;">
-                        <h6 class="text-success extra-small text-uppercase ls-1 mb-2 fw-bold" style="font-size: 0.7rem; font-weight:700;"><i class="fas fa-chart-line me-2"></i>Análisis de Comisión (10% Neto)</h6>
+                        <h6 class="text-success extra-small text-uppercase ls-1 mb-2 fw-bold" style="font-size: 0.7rem; font-weight:700;">
+                            <i class="fas fa-chart-line me-2"></i>{{ $hasDirectItems ? 'Análisis de Margen / Comisión' : 'Análisis de Comisión (10% Neto)' }}
+                        </h6>
                         <div class="d-flex justify-content-between extra-small mb-1 text-white opacity-75" style="font-size: 0.72rem;">
                             <span>Ingreso (Cobrado):</span>
                             <span>S/ {{ number_format($totalIng, 2) }}</span>
@@ -513,10 +526,15 @@
                             <span>Egreso (Pago Proveedor):</span>
                             <span>S/ {{ number_format($totalEg, 2) }}</span>
                         </div>
-                        <div class="d-flex justify-content-between fw-bold mt-2 pt-2 border-top border-white border-opacity-10 text-success" style="font-size: 0.75rem;">
-                            <span>Ganancia Neta (Comisión):</span>
+                        <div class="d-flex justify-content-between fw-bold mt-2 pt-2 border-top border-white border-opacity-10 {{ $netGain >= 0 ? 'text-success' : 'text-danger' }}" style="font-size: 0.75rem;">
+                            <span>Ganancia Neta ({{ $hasDirectItems ? 'Margen' : 'Comisión' }}):</span>
                             <span>S/ {{ number_format($netGain, 2) }}</span>
                         </div>
+                        @if($hasMissingCost)
+                            <div class="extra-small text-warning mt-2" style="font-size: 0.65rem;">
+                                <i class="fas fa-exclamation-triangle me-1"></i>Hay productos con precio fijo sin <strong>costo de compra</strong> registrado; regístralo en Productos para ver el margen real.
+                            </div>
+                        @endif
                     </div>
                 @endif
                     </div>

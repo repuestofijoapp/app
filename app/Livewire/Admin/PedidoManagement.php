@@ -27,7 +27,7 @@ class PedidoManagement extends Component
 
     public function openDetail($pedidoId)
     {
-        $this->selectedPedido = Pedido::with(['customer', 'items.product', 'items.provider'])->find($pedidoId);
+        $this->selectedPedido = Pedido::with(['customer', 'items.product', 'items.provider', 'zbotQueries'])->find($pedidoId);
         $this->showDetailModal = true;
     }
 
@@ -89,14 +89,14 @@ class PedidoManagement extends Component
 
         $stats = null;
         if (auth()->check() && auth()->user()->isAdmin()) {
-            $paidPedidos = Pedido::with('items')->where('status', 'pagado')->get();
+            $paidPedidos = Pedido::with(['items.product', 'zbotQueries'])->where('status', 'pagado')->get();
             $totalIngresos = 0;
             $totalEgresos = 0;
             foreach ($paidPedidos as $p) {
                 $totalIngresos += $p->subtotal;
                 foreach ($p->items as $item) {
-                    $precioProveedor = round($item->precio_unitario / 1.10, 2);
-                    $totalEgresos += ($precioProveedor * $item->cantidad);
+                    $breakdown = $item->financialBreakdown($p);
+                    $totalEgresos += ($breakdown['egreso_unit'] * $item->cantidad);
                 }
             }
             $stats = [

@@ -2672,21 +2672,7 @@ class MainSearch extends Component
                         }
                     }
 
-                    $provider = \App\Models\Provider::find($providerId);
-                    $requiresZbot = $provider ? $provider->requires_zbot : true;
-                    $hasPrice = isset($data['product']['price']) && floatval($data['product']['price']) > 0;
-
-                    if ($hasPrice && !$requiresZbot) {
-                        $precioUnitWithMarkup = \App\Models\Product::clientPrice(
-                            floatval($data['product']['price']),
-                            (bool) ($data['product']['price_includes_igv'] ?? false)
-                        );
-                    } else {
-                        if ($precioUnit <= 0) {
-                            $precioUnit = $data['product']['price'] ?? 0;
-                        }
-                        $precioUnitWithMarkup = round($precioUnit * 1.10 * 1.18, 2);
-                    }
+                    $precioUnitWithMarkup = $this->resolveConfirmedItemUnitPrice($data, floatval($precioUnit));
 
                     PedidoItem::create([
                         'pedido_id' => $pedido->id,
@@ -3175,21 +3161,7 @@ class MainSearch extends Component
                 $qtyConfirmed = min((int)$override['qty'], $qtyConfirmed);
             }
 
-            $provider = \App\Models\Provider::find($providerId);
-            $requiresZbot = $provider ? $provider->requires_zbot : true;
-            $hasPrice = isset($data['product']['price']) && floatval($data['product']['price']) > 0;
-
-            if ($hasPrice && !$requiresZbot) {
-                $precioUnitWithMarkup = \App\Models\Product::clientPrice(
-                    floatval($data['product']['price']),
-                    (bool) ($data['product']['price_includes_igv'] ?? false)
-                );
-            } else {
-                if ($precioUnit <= 0) {
-                    $precioUnit = $data['product']['price'] ?? 0;
-                }
-                $precioUnitWithMarkup = round($precioUnit * 1.10 * 1.18, 2);
-            }
+            $precioUnitWithMarkup = $this->resolveConfirmedItemUnitPrice($data, floatval($precioUnit));
 
             if ($qtyConfirmed > 0) {
                 PedidoItem::create([
@@ -3299,21 +3271,7 @@ class MainSearch extends Component
                         $qtyConfirmed = min((int)$override['qty'], $qtyConfirmed);
                     }
 
-                    $provider = \App\Models\Provider::find($providerId);
-                    $requiresZbot = $provider ? $provider->requires_zbot : true;
-                    $hasPrice = isset($data['product']['price']) && floatval($data['product']['price']) > 0;
-
-                    if ($hasPrice && !$requiresZbot) {
-                        $precioUnitWithMarkup = \App\Models\Product::clientPrice(
-                            floatval($data['product']['price']),
-                            (bool) ($data['product']['price_includes_igv'] ?? false)
-                        );
-                    } else {
-                        if ($precioUnit <= 0) {
-                            $precioUnit = $data['product']['price'] ?? 0;
-                        }
-                        $precioUnitWithMarkup = round($precioUnit * 1.10 * 1.18, 2);
-                    }
+                    $precioUnitWithMarkup = $this->resolveConfirmedItemUnitPrice($data, floatval($precioUnit));
 
                     if ($qtyConfirmed > 0) {
                         PedidoItem::create([
@@ -3613,5 +3571,23 @@ class MainSearch extends Component
         } else {
             $this->dispatch('open-url', ['url' => $pedido->invoice_url]);
         }
+    }
+
+    /**
+     * Resolve final client unit price (IGV included) for PedidoItem persistence.
+     * Pre-priced products always use Product::clientPrice() regardless of provider requires_zbot,
+     * matching getConfirmedItems() and avoiding double 10% + 18% markup.
+     */
+    private function resolveConfirmedItemUnitPrice(array $data, float $zbotUnitPrice): float
+    {
+        $rawPrice = floatval($data['product']['price'] ?? 0);
+        if ($rawPrice > 0) {
+            return \App\Models\Product::clientPrice(
+                $rawPrice,
+                (bool) ($data['product']['price_includes_igv'] ?? false)
+            );
+        }
+
+        return round($zbotUnitPrice * 1.10 * 1.18, 2);
     }
 }
