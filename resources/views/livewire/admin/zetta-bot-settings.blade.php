@@ -61,6 +61,10 @@
             border-color: #3b82f6;
             background: rgba(59, 130, 246, 0.07);
         }
+        .provider-card.active-nas {
+            border-color: #a855f7;
+            background: rgba(168, 85, 247, 0.08);
+        }
         .provider-card.inactive {
             background: rgba(255,255,255,0.03);
             border-color: rgba(255,255,255,0.08);
@@ -178,6 +182,60 @@
                             </div>
                         </div>
                         <p class="text-[10px] text-white/25 mt-3 italic">Token JWT se renueva automáticamente cada 23h.</p>
+                    </div>
+
+                    {{-- Tarjeta Servidor NAS QNAP --}}
+                    <div class="provider-card {{ $activeProvider === 'nas_wa' ? 'active-nas' : 'inactive' }}"
+                         wire:click="switchProvider('nas_wa')">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-server text-purple-400 text-xl"></i>
+                                <span class="text-white font-bold text-base">NAS QNAP</span>
+                                <span class="text-[9px] font-black bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full">AUTÓNOMO</span>
+                            </div>
+                            @if($activeProvider === 'nas_wa')
+                                <span class="text-[10px] font-black uppercase tracking-widest text-purple-300 bg-purple-500/15 border border-purple-500/30 px-3 py-1 rounded-full">
+                                    ✓ ACTIVO
+                                </span>
+                            @else
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-white/30 bg-white/5 px-3 py-1 rounded-full">
+                                    Inactivo
+                                </span>
+                            @endif
+                        </div>
+                        <div class="space-y-2 text-xs text-white/50">
+                            <div class="flex justify-between">
+                                <span>Modo</span>
+                                <code class="text-white/70">Pull Bridge (HTTPS)</code>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Device ID</span>
+                                <code class="text-white/70">{{ config('services.nas_wa.device_id') ? substr(config('services.nas_wa.device_id'), 0, 13) . '…' : '—' }}</code>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Estado Puente</span>
+                                @if(!$nasReady)
+                                    <span class="text-yellow-400 font-bold">⚠ Sin Token</span>
+                                @elseif($nasStatus === 'online')
+                                    <span class="text-green-400 font-bold">● Online</span>
+                                @elseif($nasStatus === 'offline')
+                                    <span class="text-red-400 font-bold">● Offline</span>
+                                @else
+                                    <span class="text-yellow-400 font-bold">● Error</span>
+                                @endif
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Cola Pendiente</span>
+                                <code class="text-white/70">{{ $nasOutboxPending }} msg(s)</code>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-white/25 mt-3 italic">
+                            @if(!empty($nasHeartbeat['seen_at']))
+                                Último pulso hace {{ now()->timestamp - $nasHeartbeat['seen_at'] }}s.
+                            @else
+                                Configura NAS_WA_* en .env y ejecuta nas-bridge en el QNAP.
+                            @endif
+                        </p>
                     </div>
                 </div>
 
@@ -317,12 +375,14 @@
                         <div class="flex flex-col">
                             <span class="text-[10px] uppercase text-white/30 font-bold tracking-widest mb-1">Proveedor Activo</span>
                             <span class="text-base text-white font-bold">
-                                {{ $activeProvider === 'apis_peru' ? 'APIs Perú' : 'Green API' }}
+                                {{ $activeProvider === 'apis_peru' ? 'APIs Perú' : ($activeProvider === 'nas_wa' ? 'NAS QNAP' : 'Green API') }}
                             </span>
                         </div>
                         <div class="ml-auto">
                             @if($activeProvider === 'apis_peru')
                                 <span class="text-[10px] text-blue-400 font-bold bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-full">Managed</span>
+                            @elseif($activeProvider === 'nas_wa')
+                                <span class="text-[10px] text-purple-300 font-bold bg-purple-500/10 border border-purple-500/20 px-3 py-1 rounded-full">Self-Hosted</span>
                             @else
                                 <span class="text-[10px] text-green-400 font-bold bg-green-500/10 border border-green-500/20 px-3 py-1 rounded-full">Stable</span>
                             @endif

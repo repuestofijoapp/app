@@ -36,6 +36,16 @@ return [
         'base_url'  => 'https://whatsapp.apisperu.com/api/v1',
     ],
 
+    'nas_wa' => [
+        'bridge_token'   => env('NAS_WA_BRIDGE_TOKEN'),
+        'webhook_secret' => env('NAS_WA_WEBHOOK_SECRET'),
+        'device_id'      => env('NAS_WA_DEVICE_ID'),
+        'mode'           => env('NAS_WA_MODE', 'pull'), // 'pull' (producción Hostinger) o 'direct' (local LAN)
+        'direct_url'     => env('NAS_WA_DIRECT_URL'),
+        'username'       => env('NAS_WA_USERNAME'),
+        'password'       => env('NAS_WA_PASSWORD'),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),

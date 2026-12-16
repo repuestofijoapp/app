@@ -29,6 +29,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->validateCsrfTokens(except: [
             'webhooks/green-api',
+            'webhooks/nas-whatsapp',
+            'api/nas-bridge/*',
             'webhooks/culqi',  // Culqi envía webhooks sin CSRF token
             'proveedor/confirmar/*', // Confirmación de stock sin CSRF
             'libro-de-reclamaciones', // Formulario público de reclamaciones (soporta iframe y sesiones públicas)

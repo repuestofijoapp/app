@@ -2498,7 +2498,7 @@ class MainSearch extends Component
             $ws = new WhatsAppService();
             // Determine chat_id suffix based on active provider
             $wsProvider = \App\Models\SystemSetting::get('whatsapp_provider', 'green_api');
-            $chatSuffix = $wsProvider === 'apis_peru' ? '@s.whatsapp.net' : '@c.us';
+            $chatSuffix = in_array($wsProvider, ['apis_peru', 'nas_wa'], true) ? '@s.whatsapp.net' : '@c.us';
 
             foreach ($grouped as $providerId => $items) {
                 $provider = \App\Models\Provider::find($providerId);

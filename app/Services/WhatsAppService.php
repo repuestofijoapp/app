@@ -6,10 +6,11 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
 use App\Models\SystemSetting;
+use App\Models\WhatsAppOutbox;
 
 class WhatsAppService
 {
-    protected string $provider;   // 'green_api' | 'apis_peru'
+    protected string $provider;   // 'green_api' | 'apis_peru' | 'nas_wa'
     protected $idInstance;
     protected $apiToken;
     protected $baseUrl;
@@ -20,6 +21,8 @@ class WhatsAppService
 
         if ($this->provider === 'apis_peru') {
             $this->baseUrl = config('services.apis_peru_wa.base_url', 'https://whatsapp.apisperu.com/api/v1');
+        } elseif ($this->provider === 'nas_wa') {
+            $this->baseUrl = rtrim((string) config('services.nas_wa.direct_url', ''), '/');
         } else {
             // Green API (configuración original, sin cambios)
             $this->idInstance = config('services.green_api.instance_id') ?: env('GREEN_API_ID_INSTANCE');
@@ -42,7 +45,7 @@ class WhatsAppService
     {
         $clean = preg_replace('/[^0-9]/', '', $phone);
 
-        if ($this->provider === 'apis_peru') {
+        if (in_array($this->provider, ['apis_peru', 'nas_wa'], true)) {
             return $clean . '@s.whatsapp.net';
         }
 
@@ -97,8 +100,53 @@ class WhatsAppService
      *
      * @return string 'online'|'offline'|'error'
      */
+    public function getStatusForProvider(string $provider): string
+    {
+        $prev = $this->provider;
+        $this->provider = $provider;
+        try {
+            return $this->getStatus();
+        } finally {
+            $this->provider = $prev;
+        }
+    }
+
     public function getStatus(): string
     {
+        if ($this->provider === 'nas_wa') {
+            if (empty(config('services.nas_wa.bridge_token'))) {
+                return 'error';
+            }
+
+            if (config('services.nas_wa.mode') === 'direct' && !empty($this->baseUrl)) {
+                try {
+                    $response = Http::timeout(4)
+                        ->withBasicAuth((string) config('services.nas_wa.username'), (string) config('services.nas_wa.password'))
+                        ->get($this->baseUrl . '/devices');
+
+                    if ($response->successful()) {
+                        $devices = $response->json('results.data') ?? [];
+                        foreach ($devices as $dev) {
+                            if (($dev['state'] ?? '') === 'logged_in') {
+                                return 'online';
+                            }
+                        }
+                        return 'offline';
+                    }
+                    return 'error';
+                } catch (\Throwable $e) {
+                    return 'error';
+                }
+            }
+
+            $hb = Cache::get('nas_wa_heartbeat');
+            if (!$hb || (now()->timestamp - ($hb['seen_at'] ?? 0)) > 30) {
+                return 'offline';
+            }
+
+            return !empty($hb['device_online']) ? 'online' : 'offline';
+        }
+
         if ($this->provider === 'apis_peru') {
             return Cache::remember('zettabot_status', 30, function () {
                 try {
@@ -153,11 +201,68 @@ class WhatsAppService
      */
     public function sendMessage($chatId, $message)
     {
+        if ($this->provider === 'nas_wa') {
+            return $this->sendMessageNas($chatId, $message);
+        }
+
         if ($this->provider === 'apis_peru') {
             return $this->sendMessageApisPeru($chatId, $message);
         }
 
         return $this->sendMessageGreenApi($chatId, $message);
+    }
+
+    /**
+     * Envío de texto mediante servidor NAS QNAP (cola pull o directo LAN).
+     */
+    protected function sendMessageNas($chatId, $message)
+    {
+        $phone = $this->formatPhone($chatId);
+
+        if (config('services.nas_wa.mode') === 'direct' && !empty($this->baseUrl)) {
+            try {
+                $response = Http::timeout(8)
+                    ->withBasicAuth((string) config('services.nas_wa.username'), (string) config('services.nas_wa.password'))
+                    ->withHeaders(['X-Device-Id' => (string) config('services.nas_wa.device_id')])
+                    ->post($this->baseUrl . '/send/message', [
+                        'phone'   => $phone,
+                        'message' => $message,
+                    ]);
+
+                if ($response->successful()) {
+                    $json = $response->json();
+                    return is_array($json)
+                        ? array_merge($json, ['idMessage' => $json['results']['message_id'] ?? ('nas_' . uniqid())])
+                        : ['idMessage' => 'nas_' . uniqid()];
+                }
+
+                Log::error('NAS WA direct sendMessage error: ' . $response->status() . ' | ' . $response->body());
+                return false;
+            } catch (\Throwable $e) {
+                Log::error('NAS WA direct sendMessage exception: ' . $e->getMessage());
+                return false;
+            }
+        }
+
+        try {
+            $outbox = WhatsAppOutbox::create([
+                'phone'   => $phone,
+                'message' => $message,
+                'type'    => 'text',
+                'status'  => 'pending',
+            ]);
+
+            Log::info("NAS WA Pull: mensaje encolado #{$outbox->id} para {$phone}");
+
+            return [
+                'queued'    => true,
+                'outbox_id' => $outbox->id,
+                'idMessage' => 'nas_outbox_' . $outbox->id,
+            ];
+        } catch (\Throwable $e) {
+            Log::error('NAS WA Pull queue exception: ' . $e->getMessage());
+            return false;
+        }
     }
 
     /**
@@ -235,14 +340,16 @@ class WhatsAppService
      */
     public function sendButtons($chatId, $message, $buttons, $footer = '')
     {
-        if ($this->provider === 'apis_peru') {
+        if (in_array($this->provider, ['apis_peru', 'nas_wa'], true)) {
             // Degradar a texto plano con opciones numeradas
             $options = '';
             foreach ($buttons as $i => $btn) {
                 $options .= "\n" . ($i + 1) . '. ' . ($btn['text'] ?? '');
             }
             $fullMessage = $message . $options . ($footer ? "\n\n_{$footer}_" : '');
-            return $this->sendMessageApisPeru($chatId, $fullMessage);
+            return $this->provider === 'nas_wa'
+                ? $this->sendMessageNas($chatId, $fullMessage)
+                : $this->sendMessageApisPeru($chatId, $fullMessage);
         }
 
         // Green API — formato original

@@ -19,6 +19,8 @@ class ShieldedMaintenanceMiddleware
         'magic-login*',
         'magic-auth*',
         'Ayoro-sape-*', // Rutas secretas del panel de administración
+        'webhooks/*',   // Webhooks entrantes de WhatsApp/pasarelas
+        'api/nas-bridge/*', // Puente Pull desde servidor NAS QNAP
         'livewire*',    // Necesario para peticiones asíncronas de Livewire en login/admin
         'up',           // Healthcheck de Laravel
         'build/*',

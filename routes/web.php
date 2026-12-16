@@ -130,7 +130,14 @@ Route::middleware(['provider.auth'])->group(function () {
 
 // Green API Webhook (Publicly reachable — CSRF excluded in bootstrap/app.php)
 use App\Http\Controllers\Api\WhatsApp\GreenApiWebhookController;
+use App\Http\Controllers\Api\WhatsApp\NasWebhookController;
+use App\Http\Controllers\Api\WhatsApp\NasBridgeController;
 Route::post('/webhooks/green-api', [GreenApiWebhookController::class, 'handle'])->name('webhooks.green-api');
+
+// NAS QNAP WhatsApp API (gowa v10.4.0) Webhook + Pull Bridge
+Route::post('/webhooks/nas-whatsapp', [NasWebhookController::class, 'handle'])->name('webhooks.nas-whatsapp');
+Route::get('/api/nas-bridge/pending', [NasBridgeController::class, 'pending'])->name('nas-bridge.pending');
+Route::post('/api/nas-bridge/ack', [NasBridgeController::class, 'ack'])->name('nas-bridge.ack');
 
 // Culqi Payment Webhook (Publicly reachable — CSRF excluded in bootstrap/app.php)
 // Route::post('/webhooks/culqi', [\App\Http\Controllers\Api\CulqiWebhookController::class, 'handle'])->name('webhooks.culqi');
